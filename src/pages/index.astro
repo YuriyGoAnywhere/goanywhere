@@ -1,0 +1,43 @@
+---
+import Layout from '../layouts/Layout.astro';
+import destinations from '../data/destinations.json';
+const names = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+---
+<Layout title="Where to go this month on a budget | goanywhere.today">
+  <section class="hero">
+    <h1>Where to go in <span id="monthName">this month</span></h1>
+    <p>Pick a month to see budget-friendly places that are at their best then, with rough daily costs.</p>
+  </section>
+  <div class="months" role="group" aria-label="Choose a month">
+    {names.map((n, i) => <button type="button" data-m={i + 1} aria-pressed="false">{n.slice(0, 3)}</button>)}
+  </div>
+  <ul class="grid" id="results">
+    {destinations.map((d) => (
+      <li class="card" data-months={d.months.join(',')}>
+        <h3>{d.name}</h3>
+        <div class="where">{d.country}</div>
+        <span class="price">${d.budget[0]} to ${d.budget[1]} a day</span>
+        <p>{d.blurb}</p>
+        <a class="more" href={`/destinations/${d.slug}/`}>See the full guide</a>
+      </li>
+    ))}
+  </ul>
+  <p id="empty" class="hidden">No destinations listed for this month yet.</p>
+</Layout>
+<script define:vars={{ names }}>
+  const buttons = document.querySelectorAll('.months button');
+  const cards = document.querySelectorAll('#results .card');
+  function show(m) {
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.m) === m)));
+    let count = 0;
+    cards.forEach(c => {
+      const on = c.dataset.months.split(',').map(Number).includes(m);
+      c.classList.toggle('hidden', !on);
+      if (on) count++;
+    });
+    document.getElementById('monthName').textContent = names[m - 1];
+    document.getElementById('empty').classList.toggle('hidden', count > 0);
+  }
+  buttons.forEach(b => b.addEventListener('click', () => show(Number(b.dataset.m))));
+  show(new Date().getMonth() + 1);
+</script>

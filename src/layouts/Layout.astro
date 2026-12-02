@@ -1,0 +1,58 @@
+---
+const { title, description = "Find the best time to visit budget-friendly destinations, month by month." } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">goanywhere<span>.today</span></a>
+    <nav><a href="/">Calendar</a><a href="/travel-in/january/">By month</a></nav>
+  </header>
+  <main><slot /></main>
+  <footer class="foot">Prices are rough daily budgets for a backpacker, in USD. Check current costs before you book.</footer>
+</body>
+</html>
+<style is:global>
+:root{--ink:#14213d;--paper:#f6f9fb;--sea:#0f766e;--sun:#ffb703;--line:#d5dee5;--muted:#4b5b6e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.05rem/1.6 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3,.brand{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:var(--sea)}
+main,.top,.foot{max-width:1000px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px}
+.brand{font-weight:800;font-size:1.3rem;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--sea)}
+.top nav a{margin-left:18px;text-decoration:none;font-weight:600}
+.foot{padding-top:40px;padding-bottom:40px;color:var(--muted);font-size:.9rem}
+.hero{padding:36px 0 18px}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);font-weight:800;max-width:14ch}
+.hero p{max-width:55ch;color:var(--muted);margin:14px 0 0}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:26px 0}
+@media(max-width:600px){.months{grid-template-columns:repeat(4,1fr)}}
+.months button{font:600 1rem "Source Sans 3",sans-serif;padding:12px 4px;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:10px;cursor:pointer}
+.months button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.months button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;padding:0;list-style:none;margin:0 0 30px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{font-size:1.3rem}
+.card .where{color:var(--muted);margin:2px 0 10px}
+.price{display:inline-block;background:var(--sun);color:var(--ink);font-weight:700;padding:2px 10px;border-radius:99px;font-size:.95rem}
+.card p{margin:10px 0}
+.card a.more{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 24px}
+.chips span{padding:4px 10px;border-radius:8px;border:1px solid var(--line);color:var(--muted);background:#fff}
+.chips span.on{background:var(--sea);border-color:var(--sea);color:#fff;font-weight:600}
+.page{padding:24px 0}
+.page h1{font-size:clamp(2rem,5vw,3rem)}
+.linklist{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none}
+.hidden{display:none}
+</style>

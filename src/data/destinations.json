@@ -1,0 +1,14 @@
+[
+ {"slug":"lisbon","name":"Lisbon","country":"Portugal","months":[4,5,6,9,10],"budget":[50,80],"blurb":"Hilltop viewpoints, tiled streets and cheap pastries. Mild and sunny outside peak summer heat."},
+ {"slug":"bali","name":"Bali","country":"Indonesia","months":[5,6,7,8,9],"budget":[30,50],"blurb":"Rice terraces, surf and temples. The dry season brings the best beach and hiking weather."},
+ {"slug":"bangkok-thailand","name":"Bangkok and the islands","country":"Thailand","months":[11,12,1,2],"budget":[30,45],"blurb":"Street food, night markets and Gulf islands. Cool, dry months make city and beach both comfortable."},
+ {"slug":"vietnam","name":"Vietnam","country":"Vietnam","months":[2,3,4],"budget":[25,40],"blurb":"A long trip from Hanoi to Ho Chi Minh City. Spring is the most balanced time for north and south."},
+ {"slug":"mexico-city","name":"Mexico City","country":"Mexico","months":[11,12,1,2,3],"budget":[40,65],"blurb":"Museums, markets and tacos at every price. The dry season keeps days warm and evenings pleasant."},
+ {"slug":"marrakech","name":"Marrakech","country":"Morocco","months":[3,4,5,10,11],"budget":[35,55],"blurb":"Souks, riads and the Atlas Mountains within reach. Spring and autumn avoid the summer heat."},
+ {"slug":"budapest","name":"Budapest","country":"Hungary","months":[4,5,6,9,10],"budget":[45,70],"blurb":"Thermal baths, ruin bars and Danube views. Shoulder seasons mean comfortable walking weather."},
+ {"slug":"krakow","name":"Kraków","country":"Poland","months":[5,6,7,8,9],"budget":[40,60],"blurb":"A compact old town, hearty food and easy day trips. Summer is warm and long-lit."},
+ {"slug":"cusco","name":"Cusco and Machu Picchu","country":"Peru","months":[5,6,7,8,9],"budget":[35,55],"blurb":"Andean trails and Inca sites. The dry season gives the clearest trekking conditions."},
+ {"slug":"tbilisi","name":"Tbilisi","country":"Georgia","months":[5,6,9,10],"budget":[35,55],"blurb":"Wine, old bathhouses and mountain day trips. Late spring and early autumn are the sweet spots."},
+ {"slug":"kyoto","name":"Kyoto","country":"Japan","months":[3,4,10,11],"budget":[60,100],"blurb":"Temples and gardens in cherry blossom or autumn colour. The priciest option here, so plan ahead."},
+ {"slug":"cape-town","name":"Cape Town","country":"South Africa","months":[11,12,1,2,3],"budget":[45,70],"blurb":"Table Mountain, beaches and wine country in the southern summer."}
+]

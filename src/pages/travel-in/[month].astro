@@ -1,0 +1,30 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import destinations from '../../data/destinations.json';
+export function getStaticPaths() {
+  const names = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  return names.map((n, i) => ({ params: { month: n.toLowerCase() }, props: { num: i + 1, name: n, all: names } }));
+}
+const { num, name, all } = Astro.props;
+const list = destinations.filter((d) => d.months.includes(num));
+---
+<Layout title={`Best places to travel in ${name} on a budget | goanywhere.today`} description={`Budget-friendly destinations that are at their best in ${name}, with rough daily costs.`}>
+  <div class="page">
+    <h1>Best places to travel in {name} on a budget</h1>
+    <ul class="grid" style="margin-top:24px">
+      {list.map((d) => (
+        <li class="card">
+          <h3>{d.name}</h3>
+          <div class="where">{d.country}</div>
+          <span class="price">${d.budget[0]} to ${d.budget[1]} a day</span>
+          <p>{d.blurb}</p>
+          <a class="more" href={`/destinations/${d.slug}/`}>See the full guide</a>
+        </li>
+      ))}
+    </ul>
+    <h2>Other months</h2>
+    <ul class="linklist">
+      {all.filter((n) => n !== name).map((n) => <li><a href={`/travel-in/${n.toLowerCase()}/`}>{n}</a></li>)}
+    </ul>
+  </div>
+</Layout>

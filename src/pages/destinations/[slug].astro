@@ -1,0 +1,22 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import destinations from '../../data/destinations.json';
+export function getStaticPaths() {
+  return destinations.map((d) => ({ params: { slug: d.slug }, props: { d } }));
+}
+const { d } = Astro.props;
+const names = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+---
+<Layout title={`Best time to visit ${d.name}, ${d.country} | goanywhere.today`} description={`When to go to ${d.name} and what a backpacker budget looks like.`}>
+  <div class="page">
+    <h1>Best time to visit {d.name}</h1>
+    <p>{d.country}. {d.blurb}</p>
+    <h2>Best months</h2>
+    <div class="chips">
+      {names.map((n, i) => <span class={d.months.includes(i + 1) ? 'on' : ''}>{n}</span>)}
+    </div>
+    <h2>Daily budget</h2>
+    <p><span class="price">${d.budget[0]} to ${d.budget[1]} a day</span> for a hostel or budget room, local food and transport. Flights are not included.</p>
+    <p><a href="/">Back to the calendar</a></p>
+  </div>
+</Layout>
