@@ -1,0 +1,44 @@
+// Put this file at src/content.config.ts (Astro 5+ content collections).
+// One .md file per destination in src/content/destinations/.
+// Files starting with "_" are ignored by the loader, so _TEMPLATE.md is never built.
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+// One entry per month in which the destination is a good pick.
+// A month page (e.g. /where-to-go-in-march/) is built by filtering destinations
+// whose bestMonths contains that month, so costs live here, per month.
+const bestMonth = z.object({
+  month: z.number().int().min(1).max(12),          // 1 = January ... 12 = December
+  accommodationPerNightEur: z.number().min(0),      // ONE definition everywhere, see CONTENT-WORKFLOW.md
+  dailyBudgetEur: z.number().min(0),                // food, local transport, activities; excludes flights
+  flightFromEuEur: z.number().min(0),               // typical return fare from a major EU hub
+  tempMaxC: z.number(),
+  rain: z.enum(['low', 'medium', 'high']),
+  note: z.string().optional(),                      // e.g. "Before the Easter price jump"
+});
+
+const source = z.object({
+  label: z.string(),
+  url: z.string().url(),
+});
+
+const destinations = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/destinations' }),
+  schema: z.object({
+    name: z.string(),                               // "Bangkok and islands"
+    country: z.string(),
+    summary: z.string().max(220),                   // shown on the month-page card
+    bestMonths: z.array(bestMonth).min(1),
+    entryRules: z.object({
+      note: z.string(),                             // visa/entry summary for EU passports
+      sourceUrl: z.string().url(),                  // official government page only
+    }),
+    sources: z.array(source).min(1),                // every number above traces back to one of these
+    costsSnapshotDate: z.coerce.date(),             // when the costs were checked
+    lastVerified: z.coerce.date(),                  // when everything else was checked
+    image: z.string().optional(),
+    draft: z.boolean().default(true),               // draft entries never appear on the site
+  }),
+});
+
+export const collections = { destinations };
