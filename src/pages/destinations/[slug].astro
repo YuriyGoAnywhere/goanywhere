@@ -1,22 +1,79 @@
 ---
+import { getEntry, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import destinations from '../../data/destinations.json';
-export function getStaticPaths() {
-  return destinations.map((d) => ({ params: { slug: d.slug }, props: { d } }));
+import { getDestinations } from '../../lib/destinations';
+import { photoFor } from '../../lib/photo';
+
+export async function getStaticPaths() {
+  const all = await getDestinations();
+  return all.map((d) => ({ params: { slug: d.slug }, props: { d } }));
 }
+
 const { d } = Astro.props;
+const photo = photoFor(d.slug);
 const names = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const longNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+// Verified record (only when draft: false)
+const entry = d.hasGuide ? await getEntry('destinations', d.slug) : undefined;
+const Content = entry ? (await render(entry)).Content : null;
+const fmt = (date: Date) => date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
 ---
 <Layout title={`Best time to visit ${d.name}, ${d.country} | goanywhere.today`} description={`When to go to ${d.name} and what a backpacker budget looks like.`}>
   <div class="page">
+    <div class="banner">
+      {photo && <img src={photo} alt={`${d.name}, ${d.country}`} width="1600" height="686" />}
+    </div>
     <h1>Best time to visit {d.name}</h1>
     <p>{d.country}. {d.blurb}</p>
+
     <h2>Best months</h2>
     <div class="chips">
       {names.map((n, i) => <span class={d.months.includes(i + 1) ? 'on' : ''}>{n}</span>)}
     </div>
-    <h2>Daily budget</h2>
-    <p><span class="price">${d.budget[0]} to ${d.budget[1]} a day</span> for a hostel or budget room, local food and transport. Flights are not included.</p>
+
+    {entry ? (
+      <>
+        <h2>Costs by month</h2>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr><th>Month</th><th>Stay per night</th><th>Daily budget</th><th>Flights from EU</th><th>Max temp</th><th>Rain</th></tr>
+            </thead>
+            <tbody>
+              {entry.data.bestMonths.map((b) => (
+                <tr>
+                  <td>{longNames[b.month - 1]}</td>
+                  <td>€{b.accommodationPerNightEur}</td>
+                  <td>€{b.dailyBudgetEur}</td>
+                  <td>about €{b.flightFromEuEur}</td>
+                  <td>{b.tempMaxC}°C</td>
+                  <td>{b.rain}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>Daily budget covers food, local transport and activities. Stay is a private double room in a budget guesthouse, priced per room. Flights are a typical return fare from a major EU hub.</p>
+
+        {Content && <Content />}
+
+        <h2>Entry rules</h2>
+        <p>{entry.data.entryRules.note} <a href={entry.data.entryRules.sourceUrl} rel="noopener">Official source</a></p>
+
+        <h2>Sources</h2>
+        <ul>
+          {entry.data.sources.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}
+        </ul>
+        <p>Prices last checked {fmt(entry.data.costsSnapshotDate)}. Everything else last verified {fmt(entry.data.lastVerified)}.</p>
+      </>
+    ) : (
+      <>
+        <h2>Daily budget</h2>
+        <p><span class="price">{d.budgetLabel}</span> for a hostel or budget room, local food and transport. Flights are not included.</p>
+      </>
+    )}
+
     <p><a href="/">Back to the calendar</a></p>
   </div>
 </Layout>

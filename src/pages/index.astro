@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import destinations from '../data/destinations.json';
+import { getDestinations } from '../lib/destinations';
+import { photoFor } from '../lib/photo';
+const destinations = await getDestinations();
 const names = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 ---
 <Layout title="Where to go this month on a budget | goanywhere.today">
@@ -12,15 +14,23 @@ const names = ['January','February','March','April','May','June','July','August'
     {names.map((n, i) => <button type="button" data-m={i + 1} aria-pressed="false">{n.slice(0, 3)}</button>)}
   </div>
   <ul class="grid" id="results">
-    {destinations.map((d) => (
-      <li class="card" data-months={d.months.join(',')}>
-        <h3>{d.name}</h3>
-        <div class="where">{d.country}</div>
-        <span class="price">${d.budget[0]} to ${d.budget[1]} a day</span>
-        <p>{d.blurb}</p>
-        <a class="more" href={`/destinations/${d.slug}/`}>See the full guide</a>
-      </li>
-    ))}
+    {destinations.map((d) => {
+      const photo = photoFor(d.slug);
+      return (
+        <li class="card" data-months={d.months.join(',')}>
+          <div class="photo">
+            {photo && <img src={photo} alt="" width="800" height="500" loading="lazy" />}
+            <span class="price">{d.budgetLabel}</span>
+          </div>
+          <div class="body">
+            <h3>{d.name}</h3>
+            <div class="where">{d.country}</div>
+            <p>{d.blurb}</p>
+            <a class="more" href={`/destinations/${d.slug}/`}>See the full guide</a>
+          </div>
+        </li>
+      );
+    })}
   </ul>
   <p id="empty" class="hidden">No destinations listed for this month yet.</p>
 </Layout>
@@ -38,6 +48,12 @@ const names = ['January','February','March','April','May','June','July','August'
     document.getElementById('monthName').textContent = names[m - 1];
     document.getElementById('empty').classList.toggle('hidden', count > 0);
   }
+  const current = new Date().getMonth() + 1;
+  const row = document.querySelector('.months');
+  // current month first, then the following months in order
+  [...buttons]
+    .sort((a, b) => ((Number(a.dataset.m) - current + 12) % 12) - ((Number(b.dataset.m) - current + 12) % 12))
+    .forEach(b => row.appendChild(b));
   buttons.forEach(b => b.addEventListener('click', () => show(Number(b.dataset.m))));
-  show(new Date().getMonth() + 1);
+  show(current);
 </script>

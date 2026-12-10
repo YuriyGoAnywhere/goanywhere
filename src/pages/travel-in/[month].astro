@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { getDestinations } from '../../lib/destinations';
+import { photoFor } from '../../lib/photo';
 export function getStaticPaths() {
   const names = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   return names.map((n, i) => ({ params: { month: n.toLowerCase() }, props: { num: i + 1, name: n, all: names } }));
@@ -10,20 +11,28 @@ const destinations = await getDestinations();
 const list = destinations.filter((d) => d.months.includes(num));
 ---
 <Layout title={`Best places to travel in ${name} on a budget | goanywhere.today`} description={`Budget-friendly destinations that are at their best in ${name}, with rough daily costs.`}>
-  <div class="page">
+  <section class="hero compact">
     <h1>Best places to travel in {name} on a budget</h1>
-    <ul class="grid" style="margin-top:24px">
+  </section>
+  <div class="page">
+    <ul class="grid">
       {list.map((d) => {
         const info = d.monthInfo?.[num];
+        const photo = photoFor(d.slug);
         return (
           <li class="card">
-            <h3>{d.name}</h3>
-            <div class="where">{d.country}</div>
-            <span class="price">{info ? `about €${info.dailyBudgetEur} a day in ${name}` : d.budgetLabel}</span>
-            <p>{d.blurb}</p>
-            {info && <p>Stay from €{info.accommodationPerNightEur} a night. Flights from the EU from about €{info.flightFromEuEur}.</p>}
-            {info?.note && <p>{info.note}</p>}
-            <a class="more" href={`/destinations/${d.slug}/`}>See the full guide</a>
+            <div class="photo">
+              {photo && <img src={photo} alt="" width="800" height="500" loading="lazy" />}
+              <span class="price">{info ? `about €${info.dailyBudgetEur} a day` : d.budgetLabel}</span>
+            </div>
+            <div class="body">
+              <h3>{d.name}</h3>
+              <div class="where">{d.country}</div>
+              <p>{d.blurb}</p>
+              {info && <p>Stay from €{info.accommodationPerNightEur} a night. Flights from the EU from about €{info.flightFromEuEur}.</p>}
+              {info?.note && <p>{info.note}</p>}
+              <a class="more" href={`/destinations/${d.slug}/`}>See the full guide</a>
+            </div>
           </li>
         );
       })}
