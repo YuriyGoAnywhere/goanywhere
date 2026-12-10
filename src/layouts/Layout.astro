@@ -38,8 +38,8 @@ main,.top,.foot{max-width:1040px;margin:0 auto;padding:0 20px}
 .top nav a:hover{background:var(--sand)}
 
 /* footer */
-.foot{margin-top:20px;padding-top:28px;padding-bottom:40px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
-
+.foot{margin-top:20px;padding-top:0;padding-bottom:40px;color:var(--muted);font-size:.9rem}
+.foot::before{content:"";display:block;border-top:1px solid var(--line);margin-bottom:28px}
 /* hero */
 .hero{margin:14px 0 8px;padding:28px 32px 26px;border-radius:0;background:linear-gradient(90deg,#fcf9f2 0%,#eadcc0 100%)}
 .hero h1{font-size:clamp(2.2rem,6vw,3.8rem);font-weight:800}
