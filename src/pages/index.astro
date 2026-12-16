@@ -8,11 +8,8 @@ const names = ['January','February','March','April','May','June','July','August'
 <Layout title="Where to go this month on a budget | goanywhere.today">
   <section class="hero">
     <h1>Where to go in <span id="monthName">this month</span></h1>
-    <p>Pick a month to see budget-friendly places that are at their best then, with rough daily costs.</p>
+    <p>Budget-friendly places that are at their best this month, with rough costs. Pick another month from the list.</p>
   </section>
-  <div class="months" role="group" aria-label="Choose a month">
-    {names.map((n, i) => <button type="button" data-m={i + 1} aria-pressed="false">{n.slice(0, 3)}</button>)}
-  </div>
   <ul class="grid" id="results">
     {destinations.map((d) => {
       const photo = photoFor(d.slug);
@@ -35,25 +32,14 @@ const names = ['January','February','March','April','May','June','July','August'
   <p id="empty" class="hidden">No destinations listed for this month yet.</p>
 </Layout>
 <script define:vars={{ names }}>
-  const buttons = document.querySelectorAll('.months button');
+  const month = new Date().getMonth() + 1;
   const cards = document.querySelectorAll('#results .card');
-  function show(m) {
-    buttons.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.m) === m)));
-    let count = 0;
-    cards.forEach(c => {
-      const on = c.dataset.months.split(',').map(Number).includes(m);
-      c.classList.toggle('hidden', !on);
-      if (on) count++;
-    });
-    document.getElementById('monthName').textContent = names[m - 1];
-    document.getElementById('empty').classList.toggle('hidden', count > 0);
-  }
-  const current = new Date().getMonth() + 1;
-  const row = document.querySelector('.months');
-  // current month first, then the following months in order
-  [...buttons]
-    .sort((a, b) => ((Number(a.dataset.m) - current + 12) % 12) - ((Number(b.dataset.m) - current + 12) % 12))
-    .forEach(b => row.appendChild(b));
-  buttons.forEach(b => b.addEventListener('click', () => show(Number(b.dataset.m))));
-  show(current);
+  let count = 0;
+  cards.forEach(c => {
+    const on = c.dataset.months.split(',').map(Number).includes(month);
+    c.classList.toggle('hidden', !on);
+    if (on) count++;
+  });
+  document.getElementById('monthName').textContent = names[month - 1];
+  document.getElementById('empty').classList.toggle('hidden', count > 0);
 </script>
