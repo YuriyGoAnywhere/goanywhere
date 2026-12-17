@@ -1,6 +1,10 @@
 ---
-const { title, description = "Find the best time to visit budget-friendly destinations, month by month." } = Astro.props;
+const { title, description = "Find the best time to visit budget-friendly destinations, month by month.", initialMonth } = Astro.props;
 const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const active = Astro.params.month;
+const home = typeof initialMonth === 'number';
+const calendar = months.map((name, i) => ({ name, number: i + 1 }));
+const monthLinks = home ? [...calendar.slice(initialMonth - 1), ...calendar.slice(0, initialMonth - 1)] : calendar;
 ---
 <!doctype html>
 <html lang="en">
@@ -14,68 +18,66 @@ const months = ['January','February','March','April','May','June','July','August
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
-  <div class="shell">
-    <aside class="side">
-      <a class="brand" href="/">GoAnywhere<br />Today</a>
+  <div class:list={['shell', { 'home-shell': home }]}>
+    <header class="side">
+      <div class="masthead">
+        <a class="brand" href="/">
+          <svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="#EAAC75"/><path d="m21.5 10.5-3 8-8 3 3-8 8-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span>GoAnywhere<span class="brand-end">.Today</span></span>
+        </a>
+        {!home && <a class="browse" href="#sideMonths">Browse by month</a>}
+      </div>
+      {home && <p class="calendar-label">Browse by month</p>}
       <nav class="side-months" id="sideMonths" aria-label="Months">
-        {months.map((m, i) => <a href={`/travel-in/${m.toLowerCase()}/`} data-m={i + 1}>{m}</a>)}
+        {monthLinks.map(({ name, number }) => (
+          <a href={`/travel-in/${name.toLowerCase()}/`} data-m={number} aria-current={active === name.toLowerCase() ? 'page' : home && number === initialMonth ? 'date' : undefined}>
+            {name}{home && <span class="month-badge" aria-hidden="true">This month</span>}
+          </a>
+        ))}
       </nav>
-      <nav class="side-nav" aria-label="Main"><a href="/">Calendar</a><a href="/travel-in/january/">By month</a></nav>
-    </aside>
+    </header>
     <div class="content">
-      <main><slot /></main>
+      <main class:list={{ 'home-main': home }}><slot /></main>
       <footer class="foot">Prices are rough guides for a backpacker. Check current prices before you book.</footer>
     </div>
   </div>
-  <script is:inline>
-    (function () {
-      var names = ['january','february','march','april','may','june','july','august','september','october','november','december'];
-      var nav = document.getElementById('sideMonths');
-      var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
-      var today = new Date().getMonth(); // 0-11
-      // current month first, then the following months in order
-      links.sort(function (a, b) {
-        return ((+a.dataset.m - 1 - today + 12) % 12) - ((+b.dataset.m - 1 - today + 12) % 12);
-      }).forEach(function (a) { nav.appendChild(a); });
-      var path = location.pathname;
-      var match = path.match(/\/travel-in\/([a-z]+)\/?$/);
-      var selected = match ? names.indexOf(match[1]) + 1 : (path === '/' || path === '' ? today + 1 : 0);
-      links.forEach(function (a) {
-        if (+a.dataset.m === selected) { a.classList.add('on'); a.setAttribute('aria-current', 'page'); }
-      });
-    })();
-  </script>
 </body>
 </html>
 <style is:global>
-/* Layout: left sidebar (logo, 12 months, links) and a content column of stacked blocks. */
-/* Colours: black, white and greys, plus one accent for the selected month (--accent). */
-:root{--ink:#000;--paper:#fff;--tint:#f2f2f2;--tint-2:#e6e6e6;--line:#d9d9d9;--muted:#666;--accent:#ff914d}
+:root{--ink:#172f29;--paper:#faf7ef;--tint:#f2eee3;--tint-2:#e9e8dc;--line:#d7d8ca;--muted:#4b5d53;--accent:#eaac75}
 *{box-sizing:border-box}
-html{font-size:66.667%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.05rem/1.6 "Source Sans 3",system-ui,sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.55 "Source Sans 3",system-ui,sans-serif}
 h1,h2,h3,.brand{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
 a{color:var(--ink)}
+:focus-visible{outline:3px solid #9b451d;outline-offset:3px}
 
 /* page shell */
-.shell{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
+.shell{max-width:1328px;padding:0 clamp(16px,4vw,48px);margin:auto;min-height:100vh}
 .content{min-width:0}
-main{padding:12px 24px 0}
+main{padding:24px 0 0}
 
-/* sidebar */
-.side{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:18px;padding:20px 14px;border-right:1px solid var(--line)}
-.brand{display:block;text-align:center;font-weight:800;font-size:2.4rem;text-decoration:none;color:var(--ink)}
-.side-months{display:flex;flex-direction:column;gap:6px}
-.side-months a{display:block;text-align:center;padding:8px 6px;font-weight:700;font-size:1.5rem;line-height:1.2;color:var(--ink);text-decoration:none;background:var(--tint-2);border:1px solid #555;border-radius:6px}
-.side-months a:hover{background:var(--line)}
-.side-months a.on{background:var(--accent);border:2px solid var(--ink);font-size:2.6rem;padding:22px 6px}
-.side-months a:focus-visible,.side-nav a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.side-nav{margin-top:auto;display:flex;justify-content:center;gap:16px;font-size:1.3rem;font-weight:600}
-.side-nav a{text-decoration:none;padding:4px 2px}
-.side-nav a:hover{text-decoration:underline}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:76px;border-bottom:1px solid var(--line)}
+.brand,.browse{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.brand{gap:10px;font-weight:800;font-size:clamp(1.25rem,3vw,1.65rem);letter-spacing:-.045em}
+.brand-end{color:#83502e}
+.browse{font-weight:700;text-underline-offset:4px}
+.browse:hover{text-decoration:underline}
+.side-months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;padding-top:12px}
+.side-months a{display:grid;place-items:center;min-height:44px;text-align:center;border-radius:7px;font-weight:700;font-size:.9375rem;text-decoration:none}
+.side-months a:hover{background:var(--tint-2)}
+.side-months a[aria-current]{background:var(--accent);color:var(--ink)}
+.home-shell{display:grid;grid-template-columns:minmax(214px,240px) minmax(0,1fr);column-gap:clamp(24px,4vw,54px)}
+.home-shell .side{border-right:1px solid var(--line);padding:0 18px 24px 0}
+.home-shell .brand{font-size:clamp(1.15rem,1.8vw,1.4rem)}
+.calendar-label{margin:20px 0 10px;color:var(--muted);font-size:.875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.home-shell .side-months{grid-template-columns:1fr;gap:3px;padding-top:0}
+.home-shell .side-months a{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 11px;text-align:left}
+.home-shell .side-months a[aria-current]{margin-bottom:5px;min-height:52px}
+.month-badge{display:none}
+.home-shell .side-months a[aria-current] .month-badge{display:inline;font-size:.875rem}
 
 /* footer */
-.foot{padding:0 24px 40px;color:var(--muted);font-size:.9rem}
+.foot{padding:0 0 40px;color:var(--muted);font-size:.9375rem}
 .foot::before{content:"";display:block;border-top:1px solid var(--line);margin-bottom:28px}
 
 /* stacked blocks: hero first, then destination rows */
@@ -109,25 +111,27 @@ main{padding:12px 24px 0}
 .chips span{padding:4px 12px;border:1px solid var(--line);color:var(--muted);background:#fff}
 .chips span.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
 table{width:100%;border-collapse:collapse;margin:8px 0 16px;background:#fff}
-th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 th{background:var(--tint-2);font-weight:700}
 .linklist{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none}
-.linklist a{display:inline-block;padding:6px 14px;border:1px solid var(--line);background:#fff;text-decoration:none;font-weight:600}
+.linklist a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--line);background:#fff;text-decoration:none;font-weight:600}
 .linklist a:hover{border-color:var(--ink)}
 .hidden{display:none!important}
 
-/* narrow screens: sidebar becomes a top bar, months scroll sideways */
 @media(max-width:820px){
-  .shell{grid-template-columns:1fr}
-  .side{position:static;height:auto;overflow:visible;border-right:0;border-bottom:1px solid var(--line);padding:14px;gap:12px}
-  .brand br{display:none}
-  .side-months{flex-direction:row;overflow-x:auto;padding-bottom:6px}
-  .side-months a{flex:0 0 auto;padding:10px 16px}
-  .side-months a.on{font-size:1.9rem;padding:10px 20px}
-  .side-nav{margin-top:0}
-  main{padding:12px 14px 0}
-  .foot{padding:0 14px 40px}
+  .side-months{grid-template-columns:repeat(6,minmax(0,1fr))}
+  main{padding-top:16px}
   .card{grid-template-columns:1fr}
   .card .photo{min-height:0;aspect-ratio:16/10}
 }
+@media(max-width:720px){
+  .home-shell{grid-template-columns:1fr}
+  .home-shell .side{border-right:0;border-bottom:1px solid var(--line);padding:0 0 12px}
+  .home-shell .masthead{min-height:60px}
+  .calendar-label{margin:12px 0 8px}
+  .home-shell .side-months{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .home-shell .side-months a{justify-content:center;padding:0 2px;font-size:.875rem}
+  .home-shell .side-months a[aria-current]{grid-column:1/-1;justify-content:space-between;padding:0 12px}
+}
+@media(max-width:490px){.side-months{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>

@@ -4,42 +4,103 @@ import { getDestinations } from '../lib/destinations';
 import { photoFor } from '../lib/photo';
 const destinations = await getDestinations();
 const names = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const initialMonth = new Date().getMonth() + 1;
+const initialCount = destinations.filter((d) => d.months.includes(initialMonth)).length;
 ---
-<Layout title="Where to go this month on a budget | goanywhere.today">
-  <section class="hero">
-    <h1>Where to go in <span id="monthName">this month</span></h1>
-    <p>Budget-friendly places that are at their best this month, with rough costs. Pick another month from the list.</p>
+<Layout title="Where to go this month on a budget | goanywhere.today" initialMonth={initialMonth}>
+  <section class="cover">
+    <div class="cover-copy">
+      <p class="kicker">THE BUDGET TRAVEL CALENDAR</p>
+      <h1>Where to go in <em id="monthName">{names[initialMonth - 1]}</em></h1>
+      <p class="intro">Find destinations at their best this month, with rough daily costs to help you plan your trip.</p>
+    </div>
+    <div class="cover-image" aria-hidden="true"></div>
   </section>
-  <ul class="grid" id="results">
+  <section class="picks" id="destination-picks" aria-labelledby="picksTitle">
+    <div class="picks-header">
+      <h2 id="picksTitle">Recommended destinations</h2>
+      <p id="resultCount" aria-live="polite">{initialCount} {initialCount === 1 ? 'destination' : 'destinations'}</p>
+    </div>
+  <ul class="postcards" id="results">
     {destinations.map((d) => {
       const photo = photoFor(d.slug);
+      const budget = (month: number) => d.monthInfo?.[month] ? `About €${d.monthInfo[month].dailyBudgetEur} a day` : d.budgetLabel;
       return (
-        <li class="card" data-months={d.months.join(',')}>
-          <div class="photo">
-            {photo && <img src={photo} alt="" width="800" height="500" loading="lazy" />}
-            <span class="price">{d.budgetLabel}</span>
+        <li class="postcard" hidden={!d.months.includes(initialMonth)} data-months={d.months.join(',')} data-rates={JSON.stringify(names.map((_, i) => budget(i + 1)))}>
+          <div class="postcard-art">
+            <svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <circle cx="270" cy="47" r="27" fill="var(--sun)" />
+              <path d="M0 126 86 54l67 47 46-28 89 56 72-19v40H0Z" fill="var(--hill)" />
+              <path d="M0 119c86-21 108 36 201 7s123-6 159 2v22H0Z" fill="var(--water)" />
+              <path d="M0 137c86-20 110 21 201 1 81-19 118-11 159-3" fill="none" stroke="var(--gleam)" stroke-width="2" />
+            </svg>
+            {photo && <img src={photo} alt="" width="800" height="500" loading="lazy" onerror="this.hidden=true" />}
+            <span class="postcard-price">{budget(initialMonth)}</span>
           </div>
-          <div class="body">
+          <div class="postcard-copy">
+            <div class="country">{d.country}</div>
             <h3>{d.name}</h3>
-            <div class="where">{d.country}</div>
             <p>{d.blurb}</p>
-            <a class="more" href={`/destinations/${d.slug}/`}>See the full guide</a>
+            <a href={`/destinations/${d.slug}/`} aria-label={`Read the guide to ${d.name}`}>Read the guide <span aria-hidden="true">↗</span></a>
           </div>
         </li>
       );
     })}
   </ul>
-  <p id="empty" class="hidden">No destinations listed for this month yet.</p>
+  <p id="empty" hidden={initialCount > 0}>No destinations listed for this month yet. Choose another month to see more options.</p>
+  </section>
 </Layout>
 <script define:vars={{ names }}>
   const month = new Date().getMonth() + 1;
-  const cards = document.querySelectorAll('#results .card');
+  const nav = document.getElementById('sideMonths');
+  const links = Array.from(nav.querySelectorAll('a[data-m]'));
+  if (Number(links[0]?.dataset.m) !== month) {
+    const offset = (link) => (Number(link.dataset.m) - month + 12) % 12;
+    links.sort((a, b) => offset(a) - offset(b));
+    links.forEach(link => {
+      if (Number(link.dataset.m) === month) link.setAttribute('aria-current', 'date');
+      else link.removeAttribute('aria-current');
+      nav.appendChild(link);
+    });
+  }
+  const cards = document.querySelectorAll('#results .postcard');
   let count = 0;
   cards.forEach(c => {
     const on = c.dataset.months.split(',').map(Number).includes(month);
-    c.classList.toggle('hidden', !on);
+    c.hidden = !on;
+    c.querySelector('.postcard-price').textContent = JSON.parse(c.dataset.rates)[month - 1];
     if (on) count++;
   });
   document.getElementById('monthName').textContent = names[month - 1];
-  document.getElementById('empty').classList.toggle('hidden', count > 0);
+  document.getElementById('resultCount').textContent = `${count} ${count === 1 ? 'destination' : 'destinations'}`;
+  document.getElementById('empty').hidden = count > 0;
 </script>
+<style>
+  .cover{display:grid;grid-template-columns:1fr 1fr;background:#183b33;color:#fff8e9;overflow:hidden;border-radius:18px}
+  .cover-copy{padding:clamp(22px,3vw,40px);align-self:center}
+  .kicker{font-size:.875rem;font-weight:700;letter-spacing:.105em;margin:0 0 12px}
+  .cover .kicker{color:#ffd1a7}
+  .cover h1{font-size:clamp(2.25rem,4.55vw,4.75rem);letter-spacing:-.06em;line-height:1}
+  .cover h1 em{display:block;color:#ffbd86;font-style:normal;overflow-wrap:anywhere}
+  .intro{max-width:36ch;margin:14px 0 0;font-size:1.0625rem}
+  .cover-image{background:#306852 url('/coastal-hero.jpg') center center/cover no-repeat;min-height:210px}
+  .picks{margin:clamp(24px,3.5vw,44px) 0}
+  .picks-header{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+  .picks-header h2{font-size:clamp(1.65rem,3.4vw,2.8rem);letter-spacing:-.045em}
+  #resultCount{margin:0;color:var(--muted);font-weight:700}
+  .postcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:0;margin:0;list-style:none}
+  .postcard{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fffdf7}
+  .postcard[hidden],.postcard img[hidden]{display:none}
+  .postcard-art{position:relative;aspect-ratio:2.4;background:#dce8d6;--sun:#f3c583;--hill:#8faf91;--water:#477b70;--gleam:#e1e9d3}
+  .postcard:nth-child(3n + 2) .postcard-art{background:#eedcc7;--sun:#e9a371;--hill:#ba866d;--water:#825d52;--gleam:#f1ceb3}
+  .postcard:nth-child(3n) .postcard-art{background:#dce3e9;--sun:#f2ca87;--hill:#8cabc0;--water:#507489;--gleam:#d9e8eb}
+  .postcard-art svg,.postcard-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .postcard-price{position:absolute;bottom:10px;left:12px;border-radius:5px;background:#fffdf7;color:var(--ink);font-size:.9375rem;font-weight:700;padding:3px 9px}
+  .postcard-copy{flex:1;display:flex;flex-direction:column;padding:18px 19px 10px}
+  .country{color:var(--muted);font-size:.875rem;font-weight:700}
+  .postcard h3{font-size:1.55rem;margin:4px 0 0}
+  .postcard p{margin:9px 0 10px;color:var(--muted)}
+  .postcard a{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:auto;font-weight:700;text-underline-offset:4px}
+  @media(max-width:1000px){.postcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:640px){.cover{grid-template-columns:1fr}.cover-image{min-height:0;aspect-ratio:2.15}.postcards{grid-template-columns:1fr}}
+</style>
