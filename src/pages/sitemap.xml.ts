@@ -1,4 +1,4 @@
-// Lists the homepage, calendar, Q&A, About, every month page and every published guide. Drafts are left out.
+// Lists the homepage, calendar, Q&A, About, Privacy, every month page and every published guide. Drafts are left out.
 import type { APIRoute } from 'astro';
 import { getDestinations } from '../lib/destinations';
 
@@ -11,6 +11,7 @@ export const GET: APIRoute = async ({ site }) => {
     '/calendar/',
     '/qa/',
     '/about/',
+    '/privacy/',
     ...months.map((m) => `/travel-in/${m}/`),
     ...destinations.map((d) => `/destinations/${d.slug}/`),
   ];
