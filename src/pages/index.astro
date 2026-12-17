@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Illustration from '../components/Illustration.astro';
 import { getDestinations } from '../lib/destinations';
 import { photoFor } from '../lib/photo';
 const destinations = await getDestinations();
@@ -22,18 +23,13 @@ const initialCount = destinations.filter((d) => d.months.includes(initialMonth))
       <p id="resultCount" aria-live="polite">{initialCount} {initialCount === 1 ? 'destination' : 'destinations'}</p>
     </div>
   <ul class="postcards" id="results">
-    {destinations.map((d) => {
+    {destinations.map((d, index) => {
       const photo = photoFor(d.slug);
       const budget = (month: number) => d.monthInfo?.[month] ? `About €${d.monthInfo[month].dailyBudgetEur} a day` : d.budgetLabel;
       return (
         <li class="postcard" hidden={!d.months.includes(initialMonth)} data-months={d.months.join(',')} data-rates={JSON.stringify(names.map((_, i) => budget(i + 1)))}>
           <div class="postcard-art">
-            <svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <circle cx="270" cy="47" r="27" fill="var(--sun)" />
-              <path d="M0 126 86 54l67 47 46-28 89 56 72-19v40H0Z" fill="var(--hill)" />
-              <path d="M0 119c86-21 108 36 201 7s123-6 159 2v22H0Z" fill="var(--water)" />
-              <path d="M0 137c86-20 110 21 201 1 81-19 118-11 159-3" fill="none" stroke="var(--gleam)" stroke-width="2" />
-            </svg>
+            <Illustration index={index} />
             {photo && <img src={photo} alt="" width="800" height="500" loading="lazy" onerror="this.hidden=true" />}
             <span class="postcard-price">{budget(initialMonth)}</span>
           </div>
@@ -91,10 +87,8 @@ const initialCount = destinations.filter((d) => d.months.includes(initialMonth))
   .postcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:0;margin:0;list-style:none}
   .postcard{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fffdf7}
   .postcard[hidden],.postcard img[hidden]{display:none}
-  .postcard-art{position:relative;aspect-ratio:2.4;background:#dce8d6;--sun:#f3c583;--hill:#8faf91;--water:#477b70;--gleam:#e1e9d3}
-  .postcard:nth-child(3n + 2) .postcard-art{background:#eedcc7;--sun:#e9a371;--hill:#ba866d;--water:#825d52;--gleam:#f1ceb3}
-  .postcard:nth-child(3n) .postcard-art{background:#dce3e9;--sun:#f2ca87;--hill:#8cabc0;--water:#507489;--gleam:#d9e8eb}
-  .postcard-art svg,.postcard-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .postcard-art{position:relative;aspect-ratio:2.4}
+  .postcard-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .postcard-price{position:absolute;bottom:10px;left:12px;border-radius:5px;background:#fffdf7;color:var(--ink);font-size:.9375rem;font-weight:700;padding:3px 9px}
   .postcard-copy{flex:1;display:flex;flex-direction:column;padding:18px 19px 10px}
   .country{color:var(--muted);font-size:.875rem;font-weight:700}

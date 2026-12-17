@@ -1,0 +1,17 @@
+---
+// Placeholder landscape for destinations without a photo. Fills its positioned parent.
+// Pass the destination's index in getDestinations() so its colours match on every page.
+interface Props { index: number }
+const tone = Astro.props.index % 3;
+---
+<svg class="illustration" data-tone={tone} viewBox="0 0 360 150" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+  <circle cx="270" cy="47" r="27" fill="var(--sun)" />
+  <path d="M0 126 86 54l67 47 46-28 89 56 72-19v40H0Z" fill="var(--hill)" />
+  <path d="M0 119c86-21 108 36 201 7s123-6 159 2v22H0Z" fill="var(--water)" />
+  <path d="M0 137c86-20 110 21 201 1 81-19 118-11 159-3" fill="none" stroke="var(--gleam)" stroke-width="2" />
+</svg>
+<style>
+  .illustration{position:absolute;inset:0;display:block;width:100%;height:100%;background:#dce8d6;--sun:#f3c583;--hill:#8faf91;--water:#477b70;--gleam:#e1e9d3}
+  .illustration[data-tone="1"]{background:#eedcc7;--sun:#e9a371;--hill:#ba866d;--water:#825d52;--gleam:#f1ceb3}
+  .illustration[data-tone="2"]{background:#dce3e9;--sun:#f2ca87;--hill:#8cabc0;--water:#507489;--gleam:#d9e8eb}
+</style>

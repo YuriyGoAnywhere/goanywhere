@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Illustration from '../../components/Illustration.astro';
 import { getDestinations } from '../../lib/destinations';
 import { photoFor } from '../../lib/photo';
 export function getStaticPaths() {
@@ -22,7 +23,7 @@ const list = destinations.filter((d) => d.months.includes(num));
         return (
           <li class="card">
             <div class="photo">
-              {photo && <img src={photo} alt="" width="800" height="500" loading="lazy" />}
+              {photo ? <img src={photo} alt="" width="800" height="500" loading="lazy" /> : <Illustration index={destinations.indexOf(d)} />}
               <span class="price">{info ? `about €${info.dailyBudgetEur} a day` : d.budgetLabel}</span>
             </div>
             <div class="body">

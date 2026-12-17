@@ -1,15 +1,16 @@
 ---
 import { getEntry, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import Illustration from '../../components/Illustration.astro';
 import { getDestinations } from '../../lib/destinations';
 import { photoFor } from '../../lib/photo';
 
 export async function getStaticPaths() {
   const all = await getDestinations();
-  return all.map((d) => ({ params: { slug: d.slug }, props: { d } }));
+  return all.map((d, index) => ({ params: { slug: d.slug }, props: { d, index } }));
 }
 
-const { d } = Astro.props;
+const { d, index } = Astro.props;
 const photo = photoFor(d.slug);
 const names = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const longNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -22,7 +23,7 @@ const fmt = (date: Date) => date.toLocaleDateString('en-GB', { month: 'long', ye
 <Layout title={`Best time to visit ${d.name}, ${d.country} | goanywhere.today`} description={`When to go to ${d.name} and what a backpacker budget looks like.`}>
   <div class="page">
     <div class="banner">
-      {photo && <img src={photo} alt={`${d.name}, ${d.country}`} width="1600" height="686" />}
+      {photo ? <img src={photo} alt={`${d.name}, ${d.country}`} width="1600" height="686" /> : <Illustration index={index} />}
     </div>
     <h1>Best time to visit {d.name}</h1>
     <p>{d.country}. {d.blurb}</p>
