@@ -1,0 +1,27 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getPosts } from '../../lib/blog';
+import { cardPhotoFor } from '../../lib/photo';
+const posts = await getPosts();
+---
+<Layout title="Blog | goanywhere.today" description="Where to find warm weather on a budget, with flights from cities across the EU." noindex={posts.length === 0}>
+  <div class="page">
+    <h1>Blog</h1>
+    {posts.length === 0 && <p>There are no posts yet. Until then, <a href="/">see where to go this month</a>.</p>}
+    <ul class="grid posts">
+      {posts.map((p) => (
+        <li class="card">
+          <div class="photo"><img src={cardPhotoFor(p.data.photo) ?? undefined} alt="" width="800" height="533" /></div>
+          <div class="body">
+            <h3>{p.data.title}</h3>
+            <p>{p.data.description}</p>
+            <a class="more" href={`/blog/${p.id}/`}>Read the post</a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Layout>
+<style>
+  .posts{margin-top:20px}
+</style>

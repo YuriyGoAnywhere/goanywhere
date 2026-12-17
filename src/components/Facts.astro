@@ -18,7 +18,7 @@ const hasGaps = [...f.flight.eur, ...f.hotel.eur, ...(monthlyApartments ? f.apar
     <thead>
       <tr>
         <th scope="col">Month</th><th scope="col">Max temp</th><th scope="col">Rain</th>
-        <th scope="col">Return flight</th><th scope="col">{f.hotel.basis === '3-star' ? '3-star hotel' : 'Hotel'}</th>
+        <th scope="col">Flight from Vienna</th><th scope="col">{f.hotel.basis === '3-star' ? '3-star hotel' : 'Hotel'}</th>
         {monthlyApartments && <th scope="col">Apartment</th>}
         {monthlyHostels && <th scope="col">Hostel bed</th>}
         {!sameDayCost && <th scope="col">Day from</th>}
@@ -41,8 +41,8 @@ const hasGaps = [...f.flight.eur, ...f.hotel.eur, ...(monthlyApartments ? f.apar
   </table>
 </div>
 <p>
-  Best months are shaded: daytime highs of 21 to 34°C and under 120 mm of rain in the month.
-  Flights are the lowest return fares found from Vienna to {f.flight.to}.
+  Best months are in yellow: daytime highs of 21 to 34°C and under 120 mm of rain in the month.
+  Flights are an example: the lowest return fares found from Vienna to {f.flight.to}. From your airport they may cost more or less.
   Hotels are {f.hotel.basis === '3-star' ? 'typical 3-star prices' : 'the usual range across all hotel classes'} per night in {f.hotel.area}.{hasGaps && ' A dash means no price was found.'}
 </p>
 
@@ -78,6 +78,8 @@ const hasGaps = [...f.flight.eur, ...f.hotel.eur, ...(monthlyApartments ? f.apar
   .scroll{overflow-x:auto}
   th,td{white-space:nowrap}
   tbody th{font-weight:400;background:none}
-  .best th,.best td{background:#e3ecdc}
-  .best th{font-weight:700}
+  /* recommended months glow, the rest step back */
+  tbody th,tbody td{background:#efeee9;color:#5c6660;border-bottom-color:#e0dfd8}
+  .best th,.best td{background:#ffdf9e;color:var(--ink);border-bottom-color:#f3c672}
+  .best th{font-weight:700;box-shadow:inset 5px 0 0 #e8912d}
 </style>

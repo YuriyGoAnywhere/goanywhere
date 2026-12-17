@@ -1,0 +1,73 @@
+---
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { getPosts } from '../../lib/blog';
+import { getDestinations, budgetFor } from '../../lib/destinations';
+import { photoFor } from '../../lib/photo';
+import credits from '../../data/destination-photos.json';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { title, description, published, city, month, photo, picks, sources } = post.data;
+const { Content } = await render(post);
+const monthName = new Date(2000, month - 1, 1).toLocaleDateString('en-GB', { month: 'long' });
+const image = photoFor(photo);
+const credit = (credits as Record<string, { place: string; alt: string; credit: string; source: string; position: string }>)[photo];
+const destinations = await getDestinations();
+const rows = picks.map(({ slug, flight }) => {
+  const d = destinations.find((x) => x.slug === slug);
+  if (!d?.facts) throw new Error(`${post.id}: no data for destination "${slug}"`);
+  return { d, f: d.facts, flight };
+});
+---
+<Layout title={`${title} | goanywhere.today`} description={description} image={image ?? undefined}>
+  <article class="page text">
+    {image && <div class="banner"><img src={image} alt={credit.alt} width="1600" height="1067" style={`object-position:${credit.position}`} /></div>}
+    {image && <p class="photo-credit">{credit.place}. <a href={credit.source} rel="noopener">Photo: {credit.credit}</a></p>}
+    <h1>{title}</h1>
+    <p class="date"><time datetime={published.toISOString().slice(0, 10)}>{published.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></p>
+    <p>{description}</p>
+    <div class="scroll" tabindex="0" role="region" aria-label={`Warm places in ${monthName} from ${city}`}>
+      <table>
+        <thead>
+          <tr><th scope="col">Place</th><th scope="col">Max temp</th><th scope="col">Rain</th><th scope="col">Cost a day</th><th scope="col">From {city}</th></tr>
+        </thead>
+        <tbody>
+          {rows.map(({ d, f, flight }) => (
+            <tr>
+              <th scope="row"><a href={`/destinations/${d.slug}/`}>{d.name}</a><span class="how">{flight}</span></th>
+              <td>{Math.round(f.tempMaxC[month - 1])}°C</td>
+              <td>{f.rain[month - 1]}</td>
+              <td>{budgetFor(d, month).replace(' a day', '')}</td>
+              <td>{flight}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p>The daily cost is for one person: a hostel bed, food and local transport. Where we found no hostel prices, it counts half of a cheap hotel room. Flights are extra.</p>
+    <Content />
+    <h2>Sources</h2>
+    <ul>
+      {sources.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}
+    </ul>
+    <p>Weather, daily costs and their sources are in each destination's guide.</p>
+    <p><a href={`/travel-in/${monthName.toLowerCase()}/`}>All our picks for {monthName}</a></p>
+  </article>
+</Layout>
+<style>
+  .date{margin:6px 0 0;color:var(--muted);font-size:.9375rem}
+  .scroll{overflow-x:auto}
+  tbody th{background:none;font-weight:600}
+  thead th,td:not(:last-child){white-space:nowrap}
+  .how{display:none;font-weight:400;font-size:.875rem;color:var(--muted)}
+  /* on phones the flight moves under the place name */
+  @media(max-width:640px){
+    .how{display:block}
+    th:last-child,td:last-child{display:none}
+    thead th{white-space:normal;overflow-wrap:normal}
+  }
+</style>

@@ -20,7 +20,6 @@ const list = destinations.filter((d) => d.months.includes(num));
     <ul class="grid">
       {list.map((d) => {
         const info = d.monthInfo?.[num];
-        const flight = d.facts?.flight.eur[num - 1];
         const photo = cardPhotoFor(d.slug);
         return (
           <li class="card">
@@ -33,7 +32,6 @@ const list = destinations.filter((d) => d.months.includes(num));
               <div class="where">{d.country}</div>
               <p>{d.blurb}</p>
               {info && <p>Stay from €{info.accommodationPerNightEur} a night. Flights from the EU from about €{info.flightFromEuEur}.</p>}
-              {flight && <p>Return flights from Vienna from about €{flight}.</p>}
               {info?.note && <p>{info.note}</p>}
               <a class="more" href={`/destinations/${d.slug}/`}>See the full guide</a>
             </div>

@@ -41,4 +41,24 @@ const destinations = defineCollection({
   }),
 });
 
-export const collections = { destinations };
+// One .md file per post in src/content/blog/. The file name is the address: /blog/<file name>/.
+// The page builds the weather and cost table from `picks`, using destinations.json.
+const blog = defineCollection({
+  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().max(170),               // shown in search results and on the blog page
+    published: z.coerce.date(),
+    city: z.string(),                               // departure city, e.g. "Warsaw"
+    month: z.number().int().min(1).max(12),
+    photo: z.string(),                              // slug of the destination whose photo is used
+    picks: z.array(z.object({
+      slug: z.string(),                             // must exist in destinations.json
+      flight: z.string(),                           // how to get there from the city
+    })).min(1),
+    sources: z.array(source).min(1),
+    draft: z.boolean().default(true),               // draft posts never appear on the site
+  }),
+});
+
+export const collections = { destinations, blog };
