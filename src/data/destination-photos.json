@@ -1,9 +1,9 @@
 {
   "thai-gulf-islands": {
-    "place": "Mango Bay, Koh Tao",
-    "alt": "Clear turquoise bay with boulders and palm trees on Koh Tao, Thailand",
-    "credit": "ferda, CC BY 3.0, cropped",
-    "source": "https://commons.wikimedia.org/wiki/File:Ko_Tao,_Mango_bay_-_panoramio.jpg",
+    "place": "Ko Tan, off Koh Samui",
+    "alt": "Sandy beach with palm trees and a longtail boat on turquoise water at Ko Tan, near Koh Samui, Thailand",
+    "credit": "Roma Neus, CC BY 3.0, cropped",
+    "source": "https://commons.wikimedia.org/wiki/File:Ko_Tan,_Samui,_2014,_february_-_panoramio_(1).jpg",
     "position": "center"
   },
   "bangkok-thailand": {
@@ -42,10 +42,10 @@
     "position": "center"
   },
   "south-spain": {
-    "place": "Nerja, Andalusia",
-    "alt": "Cliffs and rocks around a small bay in Nerja, Spain",
-    "credit": "Olga1969, CC BY 4.0, cropped",
-    "source": "https://commons.wikimedia.org/wiki/File:City_of_Nerja.jpg",
+    "place": "Calahonda beach, Nerja",
+    "alt": "Sandy beach below the cliffs of Nerja, Spain, with a palm tree, blue sea and mountains behind",
+    "credit": "Nikolay.sinitskiy, CC BY 4.0, cropped",
+    "source": "https://commons.wikimedia.org/wiki/File:Playa_bajo_el_balc%C3%B3n_a_Europa.jpg",
     "position": "center"
   },
   "peloponnese": {
@@ -70,10 +70,10 @@
     "position": "center"
   },
   "tenerife": {
-    "place": "Teide National Park, Tenerife",
-    "alt": "Mount Teide above the rocky plain of Teide National Park, Tenerife",
-    "credit": "H. Zell, CC BY-SA 3.0, cropped",
-    "source": "https://commons.wikimedia.org/wiki/File:Caldera_de_las_Ca%C3%B1adas_04.jpg",
+    "place": "Playa de Las Teresitas, Tenerife",
+    "alt": "Golden beach with palm trees between dry mountains and the blue ocean at Las Teresitas, Tenerife",
+    "credit": "Mike Peel (www.mikepeel.net), CC BY-SA 4.0, cropped",
+    "source": "https://commons.wikimedia.org/wiki/File:At_Tenerife_2019_135.jpg",
     "position": "center"
   },
   "fethiye": {
@@ -105,10 +105,10 @@
     "position": "top"
   },
   "cabo-verde": {
-    "place": "Pico do Fogo, Fogo island",
-    "alt": "Pico do Fogo volcano above dark lava fields, Cabo Verde",
-    "credit": "Cayambe, CC BY-SA 3.0, cropped",
-    "source": "https://commons.wikimedia.org/wiki/File:Cape_Verde_Pico_do_Fogo_b.jpg",
-    "position": "top"
+    "place": "Mindelo, São Vicente",
+    "alt": "White sand and turquoise water with mountains behind in Mindelo, Cabo Verde",
+    "credit": "Caroline Granycome, CC BY-SA 2.0, cropped",
+    "source": "https://commons.wikimedia.org/wiki/File:Mindelo,_S%C3%A3o_Vicente,_Cape_Verde_(16696353652).jpg",
+    "position": "center"
   }
 }
