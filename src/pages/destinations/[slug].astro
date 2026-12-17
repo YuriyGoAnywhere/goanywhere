@@ -5,6 +5,7 @@ import Illustration from '../../components/Illustration.astro';
 import Facts from '../../components/Facts.astro';
 import { getDestinations } from '../../lib/destinations';
 import { photoFor } from '../../lib/photo';
+import credits from '../../data/destination-photos.json';
 
 export async function getStaticPaths() {
   const all = await getDestinations();
@@ -13,6 +14,7 @@ export async function getStaticPaths() {
 
 const { d, index } = Astro.props;
 const photo = photoFor(d.slug);
+const credit = photo ? credits[d.slug as keyof typeof credits] : undefined;
 const names = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const longNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
@@ -25,8 +27,9 @@ const fmt = (date: Date) => date.toLocaleDateString('en-GB', { month: 'long', ye
 <Layout title={`Best time to visit ${place} | goanywhere.today`} description={`When to go to ${d.name}: weather, flights, places to stay, daily costs and entry rules.`} image={photo ?? undefined}>
   <div class="page">
     <div class="banner">
-      {photo ? <img src={photo} alt={place} width="1600" height="686" /> : <Illustration index={index} />}
+      {photo ? <img src={photo} alt={credit?.alt ?? place} width="1600" height="1067" style={`object-position:${credit?.position ?? 'center'}`} /> : <Illustration index={index} />}
     </div>
+    {credit && <p class="photo-credit">{credit.place}. <a href={credit.source} rel="noopener">Photo: {credit.credit}</a></p>}
     <h1>Best time to visit {d.name}</h1>
     <p>{d.name.includes(d.country) ? '' : `${d.country}. `}{d.blurb}</p>
 

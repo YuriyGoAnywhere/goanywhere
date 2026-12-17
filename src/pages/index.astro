@@ -2,20 +2,25 @@
 import Layout from '../layouts/Layout.astro';
 import Illustration from '../components/Illustration.astro';
 import { getDestinations, budgetFor } from '../lib/destinations';
-import { photoFor } from '../lib/photo';
+import { cardPhotoFor } from '../lib/photo';
+import monthPhotos from '../data/month-photos.json'; // January first
 const destinations = await getDestinations();
 const names = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const initialMonth = new Date().getMonth() + 1;
+const initialPhoto = monthPhotos[initialMonth - 1];
 const initialCount = destinations.filter((d) => d.months.includes(initialMonth)).length;
 ---
-<Layout title="Where to go this month on a budget | goanywhere.today" initialMonth={initialMonth}>
+<Layout title="Where to go this month on a budget | goanywhere.today" initialMonth={initialMonth} image={initialPhoto.src}>
   <section class="cover">
     <div class="cover-copy">
       <p class="kicker">THE BUDGET TRAVEL CALENDAR</p>
       <h1>Where to go in <em id="monthName">{names[initialMonth - 1]}</em></h1>
       <p class="intro">Find destinations at their best this month, with rough daily costs to help you plan your trip.</p>
     </div>
-    <div class="cover-image" aria-hidden="true"></div>
+    <figure class="cover-image" id="cover">
+      <img src={initialPhoto.src} alt={initialPhoto.alt} width="1280" height="960" />
+      <figcaption><span>{initialPhoto.place}</span> <a href={initialPhoto.source} rel="noopener">Photo: {initialPhoto.credit}</a></figcaption>
+    </figure>
   </section>
   <section class="picks" id="destination-picks" aria-labelledby="picksTitle">
     <div class="picks-header">
@@ -24,7 +29,7 @@ const initialCount = destinations.filter((d) => d.months.includes(initialMonth))
     </div>
   <ul class="postcards" id="results">
     {destinations.map((d, index) => {
-      const photo = photoFor(d.slug);
+      const photo = cardPhotoFor(d.slug);
       const budget = (month: number) => budgetFor(d, month).replace(/^./, (c) => c.toUpperCase());
       return (
         <li class="postcard" hidden={!d.months.includes(initialMonth)} data-months={d.months.join(',')} data-rates={JSON.stringify(names.map((_, i) => budget(i + 1)))}>
@@ -46,7 +51,7 @@ const initialCount = destinations.filter((d) => d.months.includes(initialMonth))
   <p id="empty" hidden={initialCount > 0}>No destinations listed for this month yet. Choose another month to see more options.</p>
   </section>
 </Layout>
-<script define:vars={{ names }}>
+<script define:vars={{ names, monthPhotos, initialMonth }}>
   const month = new Date().getMonth() + 1;
   const nav = document.getElementById('sideMonths');
   const links = Array.from(nav.querySelectorAll('a[data-m]'));
@@ -58,6 +63,17 @@ const initialCount = destinations.filter((d) => d.months.includes(initialMonth))
       else link.removeAttribute('aria-current');
       nav.appendChild(link);
     });
+  }
+  // The page is built ahead of time, so swap the photo if the month has changed since.
+  if (month !== initialMonth) {
+    const photo = monthPhotos[month - 1];
+    const cover = document.getElementById('cover');
+    const link = cover.querySelector('a');
+    cover.querySelector('img').src = photo.src;
+    cover.querySelector('img').alt = photo.alt;
+    cover.querySelector('span').textContent = photo.place;
+    link.href = photo.source;
+    link.textContent = `Photo: ${photo.credit}`;
   }
   const cards = document.querySelectorAll('#results .postcard');
   let count = 0;
@@ -79,7 +95,11 @@ const initialCount = destinations.filter((d) => d.months.includes(initialMonth))
   .cover h1{font-size:clamp(2.25rem,4.55vw,4.75rem);letter-spacing:-.06em;line-height:1}
   .cover h1 em{display:block;color:#ffbd86;font-style:normal;overflow-wrap:anywhere}
   .intro{max-width:36ch;margin:14px 0 0;font-size:1.0625rem}
-  .cover-image{background:#306852 url('/coastal-hero.jpg') center center/cover no-repeat;min-height:210px}
+  .cover-image{position:relative;margin:0;min-height:260px;background:#306852}
+  .cover-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 70%}
+  .cover-image figcaption{position:absolute;right:0;bottom:0;max-width:100%;padding:4px 10px;color:#000;text-shadow:0 0 3px rgb(255 255 255/.9),0 0 3px rgb(255 255 255/.9);font-size:.6875rem;line-height:1.3}
+  .cover-image span{display:block;font-weight:700}
+  .cover-image a{display:block;color:inherit;font-size:.5625rem}
   .picks{margin:clamp(24px,3.5vw,44px) 0}
   .picks-header{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:0 0 20px}
   .picks-header h2{font-size:clamp(1.65rem,3.4vw,2.8rem);letter-spacing:-.045em}
@@ -87,7 +107,7 @@ const initialCount = destinations.filter((d) => d.months.includes(initialMonth))
   .postcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:0;margin:0;list-style:none}
   .postcard{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fffdf7}
   .postcard[hidden],.postcard img[hidden]{display:none}
-  .postcard-art{position:relative;aspect-ratio:2.4}
+  .postcard-art{position:relative;aspect-ratio:1.6}
   .postcard-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .postcard-price{position:absolute;bottom:10px;left:12px;border-radius:5px;background:#fffdf7;color:var(--ink);font-size:.9375rem;font-weight:700;padding:3px 9px}
   .postcard-copy{flex:1;display:flex;flex-direction:column;padding:18px 19px 10px}

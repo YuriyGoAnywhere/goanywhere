@@ -1,0 +1,114 @@
+{
+  "thai-gulf-islands": {
+    "place": "Mango Bay, Koh Tao",
+    "alt": "Clear turquoise bay with boulders and palm trees on Koh Tao, Thailand",
+    "credit": "ferda, CC BY 3.0, cropped",
+    "source": "https://commons.wikimedia.org/wiki/File:Ko_Tao,_Mango_bay_-_panoramio.jpg",
+    "position": "center"
+  },
+  "bangkok-thailand": {
+    "place": "Wat Arun, Bangkok",
+    "alt": "Wat Arun temple lit up at night beside the river in Bangkok",
+    "credit": "Preecha.MJ, CC BY-SA 4.0, cropped",
+    "source": "https://commons.wikimedia.org/wiki/File:0000140_-_Wat_Arun_Ratchawararam_005.jpg",
+    "position": "center 25%"
+  },
+  "sri-lanka": {
+    "place": "Unawatuna Beach",
+    "alt": "Unawatuna Beach seen over green treetops, Sri Lanka",
+    "credit": "Kondephy, CC BY-SA 4.0, cropped",
+    "source": "https://commons.wikimedia.org/wiki/File:Unawatuna_Beach_from_above.jpg",
+    "position": "center"
+  },
+  "zanzibar": {
+    "place": "Nungwi, Zanzibar",
+    "alt": "Traditional sailing boat at sunset off Nungwi, Zanzibar",
+    "credit": "Thomas Fuhrmann, CC BY-SA 4.0, cropped",
+    "source": "https://commons.wikimedia.org/wiki/File:Sunset_on_zanzibar.jpg",
+    "position": "center"
+  },
+  "casablanca": {
+    "place": "Casablanca medina",
+    "alt": "White houses of Casablanca with the Hassan II Mosque in the distance",
+    "credit": "Azizonn, CC BY-SA 4.0, cropped",
+    "source": "https://commons.wikimedia.org/wiki/File:Casablanca_old_m%C3%A9dina_22.jpg",
+    "position": "center"
+  },
+  "south-portugal": {
+    "place": "Praia da Marinha, Algarve",
+    "alt": "Rock arches and blue sea at Praia da Marinha, Portugal",
+    "credit": "Luis Ascenso Photography, CC BY 2.0, cropped",
+    "source": "https://commons.wikimedia.org/wiki/File:Marinha_beach_-_Algarve_(16307543387).jpg",
+    "position": "center"
+  },
+  "south-spain": {
+    "place": "Nerja, Andalusia",
+    "alt": "Cliffs and rocks around a small bay in Nerja, Spain",
+    "credit": "Olga1969, CC BY 4.0, cropped",
+    "source": "https://commons.wikimedia.org/wiki/File:City_of_Nerja.jpg",
+    "position": "center"
+  },
+  "peloponnese": {
+    "place": "Simos beach, Elafonisos",
+    "alt": "Clear shallow water at Simos beach on Elafonisos, Greece",
+    "credit": "DimitrisP67, CC BY-SA 4.0, cropped",
+    "source": "https://commons.wikimedia.org/wiki/File:Elafonisos_island_Small_Simos_beach.jpg",
+    "position": "top"
+  },
+  "sharm-el-sheikh": {
+    "place": "Naama Bay, Sharm El Sheikh",
+    "alt": "Straw parasols and swimmers at Naama Bay, Sharm El Sheikh",
+    "credit": "Marc Ryckaert, CC BY 3.0, cropped",
+    "source": "https://commons.wikimedia.org/wiki/File:Naama_Bay_R01.jpg",
+    "position": "center"
+  },
+  "punta-cana": {
+    "place": "Saona Island, near Punta Cana",
+    "alt": "Turquoise water and palm trees on Saona Island, Dominican Republic",
+    "credit": "Oleg Yunakov, CC BY-SA 4.0, cropped",
+    "source": "https://commons.wikimedia.org/wiki/File:2023_-_Saona_Island_-_38.jpg",
+    "position": "center"
+  },
+  "tenerife": {
+    "place": "Teide National Park, Tenerife",
+    "alt": "Mount Teide above the rocky plain of Teide National Park, Tenerife",
+    "credit": "H. Zell, CC BY-SA 3.0, cropped",
+    "source": "https://commons.wikimedia.org/wiki/File:Caldera_de_las_Ca%C3%B1adas_04.jpg",
+    "position": "center"
+  },
+  "fethiye": {
+    "place": "Butterfly Valley, near Fethiye",
+    "alt": "White beach and deep blue water at Butterfly Valley, Turkey, from the air",
+    "credit": "William Neuheisel, CC BY 2.0, cropped",
+    "source": "https://commons.wikimedia.org/wiki/File:Butterfly_Valley_(7023394379).jpg",
+    "position": "center"
+  },
+  "oman": {
+    "place": "Wahiba Sands, Oman",
+    "alt": "Camels on orange sand dunes in the Wahiba Sands, Oman",
+    "credit": "dronepicr, CC BY 2.0, cropped",
+    "source": "https://commons.wikimedia.org/wiki/File:Camels_in_Wahiba_Sands_Bidiya,_Oman_(53697750981).jpg",
+    "position": "center"
+  },
+  "tunisia": {
+    "place": "El Jem, Tunisia",
+    "alt": "Inside the Roman amphitheatre of El Jem, Tunisia",
+    "credit": "Z thomas, CC BY-SA 4.0, cropped",
+    "source": "https://commons.wikimedia.org/wiki/File:Amphitheater_el_djem20260719_4.jpg",
+    "position": "center"
+  },
+  "cyprus": {
+    "place": "Cape Greco, Cyprus",
+    "alt": "Waves against the rocky coast at Cape Greco, Cyprus",
+    "credit": "kallerna, CC BY-SA 4.0, cropped",
+    "source": "https://commons.wikimedia.org/wiki/File:Cape_Greco_view_3.jpg",
+    "position": "top"
+  },
+  "cabo-verde": {
+    "place": "Pico do Fogo, Fogo island",
+    "alt": "Pico do Fogo volcano above dark lava fields, Cabo Verde",
+    "credit": "Cayambe, CC BY-SA 3.0, cropped",
+    "source": "https://commons.wikimedia.org/wiki/File:Cape_Verde_Pico_do_Fogo_b.jpg",
+    "position": "top"
+  }
+}

@@ -2,7 +2,8 @@
 import Layout from '../../layouts/Layout.astro';
 import Illustration from '../../components/Illustration.astro';
 import { getDestinations, budgetFor } from '../../lib/destinations';
-import { photoFor } from '../../lib/photo';
+import { cardPhotoFor } from '../../lib/photo';
+import monthPhotos from '../../data/month-photos.json'; // January first
 export function getStaticPaths() {
   const names = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   return names.map((n, i) => ({ params: { month: n.toLowerCase() }, props: { num: i + 1, name: n, all: names } }));
@@ -11,7 +12,7 @@ const { num, name, all } = Astro.props;
 const destinations = await getDestinations();
 const list = destinations.filter((d) => d.months.includes(num));
 ---
-<Layout title={`Best places to travel in ${name} on a budget | goanywhere.today`} description={`Budget-friendly destinations that are at their best in ${name}, with rough daily costs.`}>
+<Layout title={`Best places to travel in ${name} on a budget | goanywhere.today`} description={`Budget-friendly destinations that are at their best in ${name}, with rough daily costs.`} image={monthPhotos[num - 1].src}>
   <section class="hero compact">
     <h1>Best places to travel in {name} on a budget</h1>
   </section>
@@ -20,7 +21,7 @@ const list = destinations.filter((d) => d.months.includes(num));
       {list.map((d) => {
         const info = d.monthInfo?.[num];
         const flight = d.facts?.flight.eur[num - 1];
-        const photo = photoFor(d.slug);
+        const photo = cardPhotoFor(d.slug);
         return (
           <li class="card">
             <div class="photo">
