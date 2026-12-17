@@ -320,7 +320,7 @@
     "name": "Cyprus",
     "country": "Cyprus",
     "months": [4,5,6,7,8,9,10,11],
-    "blurb": "Long beach season, Troodos mountain villages and the ancient sites of Paphos. Flights to Larnaca are cheapest in winter and early spring.",
+    "blurb": "Long beach season, Troodos mountain villages and the ancient sites of Paphos.",
     "tempMaxC": [17.1,17.5,19.9,23,27,30.6,33,33.3,31.4,28.3,23.3,18.9],
     "rain": ["medium","low","low","low","low","very low","very low","very low","very low","low","low","medium"],
     "flight": {"to":"Larnaca","eur":[42,34,54,60,81,null,null,null,null,null,null,45]},

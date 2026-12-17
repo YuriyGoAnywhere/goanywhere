@@ -24,7 +24,7 @@ const Content = entry ? (await render(entry)).Content : null;
 const place = d.name.includes(d.country) ? d.name : `${d.name}, ${d.country}`;
 const fmt = (date: Date) => date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
 ---
-<Layout title={`Best time to visit ${place} | goanywhere.today`} description={`When to go to ${d.name}: weather, flights, places to stay, daily costs and entry rules.`} image={photo ?? undefined}>
+<Layout title={`Best time to visit ${place} | goanywhere.today`} description={`When to go to ${d.name}: weather, places to stay, daily costs and entry rules.`} image={photo ?? undefined}>
   <div class="page">
     <div class="banner">
       {photo ? <img src={photo} alt={credit?.alt ?? place} width="1600" height="1067" style={`object-position:${credit?.position ?? 'center'}`} /> : <Illustration index={index} />}

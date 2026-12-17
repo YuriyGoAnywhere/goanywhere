@@ -1,5 +1,7 @@
 ---
 // Costs, weather, entry rules and sources for a destinations.json entry.
+// The fares in `flight` are from Vienna only, so they and their source links stay hidden
+// until we have fares from several EU airports.
 import { hostelPrice, type Destination, type Facts } from '../lib/destinations';
 interface Props { d: Destination; f: Facts }
 const { d, f } = Astro.props;
@@ -10,7 +12,8 @@ const monthlyApartments = Array.isArray(f.apartmentEur[0]);
 const monthlyHostels = Array.isArray(f.hostelEur);
 const fromEuSite = f.entry.sourceUrl.includes('europa.eu');
 const sameDayCost = new Set(d.dayCosts).size === 1;
-const hasGaps = [...f.flight.eur, ...f.hotel.eur, ...(monthlyApartments ? f.apartmentEur : [])].includes(null);
+const sources = f.sources.filter((s) => !s.label.startsWith('Flights'));
+const hasGaps = [...f.hotel.eur, ...(monthlyApartments ? f.apartmentEur : [])].includes(null);
 ---
 <h2>Weather and prices by month</h2>
 <div class="scroll" tabindex="0" role="region" aria-label="Weather and prices by month">
@@ -18,7 +21,7 @@ const hasGaps = [...f.flight.eur, ...f.hotel.eur, ...(monthlyApartments ? f.apar
     <thead>
       <tr>
         <th scope="col">Month</th><th scope="col">Max temp</th><th scope="col">Rain</th>
-        <th scope="col">Flight from Vienna</th><th scope="col">{f.hotel.basis === '3-star' ? '3-star hotel' : 'Hotel'}</th>
+        <th scope="col">{f.hotel.basis === '3-star' ? '3-star hotel' : 'Hotel'}</th>
         {monthlyApartments && <th scope="col">Apartment</th>}
         {monthlyHostels && <th scope="col">Hostel bed</th>}
         {!sameDayCost && <th scope="col">Day from</th>}
@@ -30,7 +33,6 @@ const hasGaps = [...f.flight.eur, ...f.hotel.eur, ...(monthlyApartments ? f.apar
           <th scope="row">{name}</th>
           <td>{Math.round(f.tempMaxC[i])}°C</td>
           <td>{f.rain[i]}</td>
-          <td>{euro(f.flight.eur[i])}</td>
           <td>{euro(f.hotel.eur[i])}</td>
           {monthlyApartments && <td>{euro(f.apartmentEur[i])}</td>}
           {monthlyHostels && <td>{euro(hostelPrice(f, i + 1))}</td>}
@@ -42,7 +44,6 @@ const hasGaps = [...f.flight.eur, ...f.hotel.eur, ...(monthlyApartments ? f.apar
 </div>
 <p>
   Best months are in yellow: daytime highs of 21 to 34°C and under 120 mm of rain in the month.
-  Flights are an example: the lowest return fares found from Vienna to {f.flight.to}. From your airport they may cost more or less.
   Hotels are {f.hotel.basis === '3-star' ? 'typical 3-star prices' : 'the usual range across all hotel classes'} per night in {f.hotel.area}.{hasGaps && ' A dash means no price was found.'}
 </p>
 
@@ -71,7 +72,7 @@ const hasGaps = [...f.flight.eur, ...f.hotel.eur, ...(monthlyApartments ? f.apar
 
 <h2>Sources</h2>
 <ul>
-  {f.sources.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}
+  {sources.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}
 </ul>
 <p>Prices and entry rules checked in December 2026.</p>
 <style>
