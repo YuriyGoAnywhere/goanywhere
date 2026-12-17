@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Illustration from '../components/Illustration.astro';
-import { getDestinations } from '../lib/destinations';
+import { getDestinations, budgetFor } from '../lib/destinations';
 import { photoFor } from '../lib/photo';
 const destinations = await getDestinations();
 const names = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -25,7 +25,7 @@ const initialCount = destinations.filter((d) => d.months.includes(initialMonth))
   <ul class="postcards" id="results">
     {destinations.map((d, index) => {
       const photo = photoFor(d.slug);
-      const budget = (month: number) => d.monthInfo?.[month] ? `About €${d.monthInfo[month].dailyBudgetEur} a day` : d.budgetLabel;
+      const budget = (month: number) => budgetFor(d, month).replace(/^./, (c) => c.toUpperCase());
       return (
         <li class="postcard" hidden={!d.months.includes(initialMonth)} data-months={d.months.join(',')} data-rates={JSON.stringify(names.map((_, i) => budget(i + 1)))}>
           <div class="postcard-art">

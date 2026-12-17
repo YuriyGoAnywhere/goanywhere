@@ -1,0 +1,83 @@
+---
+// Costs, weather, entry rules and sources for a destinations.json entry.
+import { hostelPrice, type Destination, type Facts } from '../lib/destinations';
+interface Props { d: Destination; f: Facts }
+const { d, f } = Astro.props;
+const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const euro = (v: number | number[] | null | undefined) =>
+  v == null ? '–' : Array.isArray(v) ? `€${v[0]}–€${v[1]}` : `€${v}`;
+const monthlyApartments = Array.isArray(f.apartmentEur[0]);
+const monthlyHostels = Array.isArray(f.hostelEur);
+const fromEuSite = f.entry.sourceUrl.includes('europa.eu');
+const sameDayCost = new Set(d.dayCosts).size === 1;
+const hasGaps = [...f.flight.eur, ...f.hotel.eur, ...(monthlyApartments ? f.apartmentEur : [])].includes(null);
+---
+<h2>Weather and prices by month</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Weather and prices by month">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Month</th><th scope="col">Max temp</th><th scope="col">Rain</th>
+        <th scope="col">Return flight</th><th scope="col">{f.hotel.basis === '3-star' ? '3-star hotel' : 'Hotel'}</th>
+        {monthlyApartments && <th scope="col">Apartment</th>}
+        {monthlyHostels && <th scope="col">Hostel bed</th>}
+        {!sameDayCost && <th scope="col">Day from</th>}
+      </tr>
+    </thead>
+    <tbody>
+      {months.map((name, i) => (
+        <tr class={d.months.includes(i + 1) ? 'best' : undefined}>
+          <th scope="row">{name}</th>
+          <td>{Math.round(f.tempMaxC[i])}°C</td>
+          <td>{f.rain[i]}</td>
+          <td>{euro(f.flight.eur[i])}</td>
+          <td>{euro(f.hotel.eur[i])}</td>
+          {monthlyApartments && <td>{euro(f.apartmentEur[i])}</td>}
+          {monthlyHostels && <td>{euro(hostelPrice(f, i + 1))}</td>}
+          {!sameDayCost && <td>€{d.dayCosts![i]}</td>}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p>
+  Best months are shaded: daytime highs of 21 to 34°C and under 120 mm of rain in the month.
+  Flights are the lowest return fares found from Vienna to {f.flight.to}.
+  Hotels are {f.hotel.basis === '3-star' ? 'typical 3-star prices' : 'the usual range across all hotel classes'} per night in {f.hotel.area}.{hasGaps && ' A dash means no price was found.'}
+</p>
+
+<h2>Daily costs</h2>
+<ul>
+  {!monthlyApartments && <li>Apartment: {euro(f.apartmentEur as number[])} a night</li>}
+  {!monthlyHostels && (
+    <li>{f.hostelEur === null
+      ? 'Hostel: no prices found, so the daily cost counts half of a low-end hotel room shared by two'
+      : `Hostel bed: about €${f.hostelEur} a night, based on ${f.hostelsCounted === 1 ? 'one hostel' : `${f.hostelsCounted} hostels`} in winter 2026/27`}</li>
+  )}
+  <li>Food: about €{f.foodPerMonthEur} a month for one person</li>
+  <li>Local transport: about €{f.transportPerMonthEur} a month for one person</li>
+</ul>
+<p>
+  {sameDayCost ? <><strong>From about €{d.dayCosts![0]} a day</strong> per person for</> : '"Day from" is the cost per person for'}
+  {f.hostelEur === null ? ' a shared hotel room' : ' a hostel bed'}, food and local transport. Flights, activities and entry fees are not included.
+</p>
+
+<h2>Entry rules for EU citizens</h2>
+<p>{f.entry.note}</p>
+{f.entry.advice && <p>{f.entry.advice}</p>}
+<p>
+  <a href={f.entry.sourceUrl} rel="noopener">{fromEuSite ? 'Official source: European Union' : 'Official source: German Foreign Office (in German)'}</a>.{!fromEuSite && ' It is written for German citizens, so check the rules for your own passport before you book.'}
+</p>
+
+<h2>Sources</h2>
+<ul>
+  {f.sources.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}
+</ul>
+<p>Prices and entry rules checked in December 2026.</p>
+<style>
+  .scroll{overflow-x:auto}
+  th,td{white-space:nowrap}
+  tbody th{font-weight:400;background:none}
+  .best th,.best td{background:#e3ecdc}
+  .best th{font-weight:700}
+</style>

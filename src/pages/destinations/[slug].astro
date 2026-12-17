@@ -2,6 +2,7 @@
 import { getEntry, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Illustration from '../../components/Illustration.astro';
+import Facts from '../../components/Facts.astro';
 import { getDestinations } from '../../lib/destinations';
 import { photoFor } from '../../lib/photo';
 
@@ -18,15 +19,16 @@ const longNames = ['January','February','March','April','May','June','July','Aug
 // Verified record (only when draft: false)
 const entry = d.hasGuide ? await getEntry('destinations', d.slug) : undefined;
 const Content = entry ? (await render(entry)).Content : null;
+const place = d.name.includes(d.country) ? d.name : `${d.name}, ${d.country}`;
 const fmt = (date: Date) => date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
 ---
-<Layout title={`Best time to visit ${d.name}, ${d.country} | goanywhere.today`} description={`When to go to ${d.name} and what a backpacker budget looks like.`} image={photo ?? undefined}>
+<Layout title={`Best time to visit ${place} | goanywhere.today`} description={`When to go to ${d.name}: weather, flights, places to stay, daily costs and entry rules.`} image={photo ?? undefined}>
   <div class="page">
     <div class="banner">
-      {photo ? <img src={photo} alt={`${d.name}, ${d.country}`} width="1600" height="686" /> : <Illustration index={index} />}
+      {photo ? <img src={photo} alt={place} width="1600" height="686" /> : <Illustration index={index} />}
     </div>
     <h1>Best time to visit {d.name}</h1>
-    <p>{d.country}. {d.blurb}</p>
+    <p>{d.name.includes(d.country) ? '' : `${d.country}. `}{d.blurb}</p>
 
     <h2>Best months</h2>
     <div class="chips">
@@ -69,10 +71,7 @@ const fmt = (date: Date) => date.toLocaleDateString('en-GB', { month: 'long', ye
         <p>Prices last checked {fmt(entry.data.costsSnapshotDate)}. Everything else last verified {fmt(entry.data.lastVerified)}.</p>
       </>
     ) : (
-      <>
-        <h2>Daily budget</h2>
-        <p><span class="price">{d.budgetLabel}</span> for a hostel or budget room, local food and transport. Flights are not included.</p>
-      </>
+      d.facts && <Facts d={d} f={d.facts} />
     )}
 
     <p><a href="/">Back to the calendar</a></p>

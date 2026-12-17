@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Illustration from '../../components/Illustration.astro';
-import { getDestinations } from '../../lib/destinations';
+import { getDestinations, budgetFor } from '../../lib/destinations';
 import { photoFor } from '../../lib/photo';
 export function getStaticPaths() {
   const names = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -19,18 +19,20 @@ const list = destinations.filter((d) => d.months.includes(num));
     <ul class="grid">
       {list.map((d) => {
         const info = d.monthInfo?.[num];
+        const flight = d.facts?.flight.eur[num - 1];
         const photo = photoFor(d.slug);
         return (
           <li class="card">
             <div class="photo">
               {photo ? <img src={photo} alt="" width="800" height="500" loading="lazy" /> : <Illustration index={destinations.indexOf(d)} />}
-              <span class="price">{info ? `about €${info.dailyBudgetEur} a day` : d.budgetLabel}</span>
+              <span class="price">{budgetFor(d, num)}</span>
             </div>
             <div class="body">
               <h3>{d.name}</h3>
               <div class="where">{d.country}</div>
               <p>{d.blurb}</p>
               {info && <p>Stay from €{info.accommodationPerNightEur} a night. Flights from the EU from about €{info.flightFromEuEur}.</p>}
+              {flight && <p>Return flights from Vienna from about €{flight}.</p>}
               {info?.note && <p>{info.note}</p>}
               <a class="more" href={`/destinations/${d.slug}/`}>See the full guide</a>
             </div>
