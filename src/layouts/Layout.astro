@@ -36,7 +36,7 @@ const pages = [
   )}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Fredoka:wght@600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Lora:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
   <div class:list={['shell', { 'home-shell': home }]}>
@@ -73,7 +73,7 @@ const pages = [
 :root{--ink:#172f29;--paper:#faf7ef;--tint:#f2eee3;--tint-2:#e9e8dc;--line:#d7d8ca;--muted:#4b5d53;--accent:#eaac75}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.55 "Source Sans 3",system-ui,sans-serif}
-h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
+h1,h2,h3{font-family:"Lora",Georgia,serif;line-height:1.1;margin:0}
 a{color:var(--ink)}
 :focus-visible{outline:3px solid #9b451d;outline-offset:3px}
 
@@ -83,7 +83,7 @@ a{color:var(--ink)}
 main{padding:24px 0 0}
 
 .masthead{width:fit-content;max-width:100%;padding-top:14px}
-.brand{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;gap:10px;color:#b3472a;font-family:"Fredoka",system-ui,sans-serif;font-weight:600;font-size:clamp(1.5rem,8vw,2.475rem);line-height:1.2;white-space:nowrap}
+.brand{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;gap:10px;color:#b3472a;font-family:"Fredoka",system-ui,sans-serif;font-weight:600;font-size:clamp(1.2rem,6.4vw,1.98rem);line-height:1.2;white-space:nowrap}
 .brand svg{flex:none;color:var(--ink)}
 .brand-end{color:#2a7470}
 .site-nav{display:flex;flex-wrap:wrap;gap:0 22px}
@@ -96,7 +96,7 @@ main{padding:24px 0 0}
 .side-months a[aria-current]{background:var(--accent);color:var(--ink)}
 .home-shell{display:grid;grid-template-columns:min(28.2vw,360px) minmax(0,1fr);column-gap:clamp(24px,4vw,54px)}
 .home-shell .side{display:flex;flex-direction:column;align-self:start;min-height:100vh;border-right:1px solid var(--line);padding:0 18px 0 0}
-.home-shell .brand{font-size:min(2.1rem,calc(3.15vw - 6.5px))}
+.home-shell .brand{font-size:min(1.68rem,calc(2.52vw - 5.2px))}
 .home-shell .side-months{grid-template-columns:1fr;gap:3px;margin:auto 0;padding:14px 0}
 .home-shell .side-months a[aria-current]{font-size:1.406rem;min-height:52px}
 @media(prefers-reduced-motion:no-preference){.home-shell .side-months a{transition:font-size .15s ease-out}}
@@ -114,7 +114,7 @@ main{padding:24px 0 0}
 
 /* stacked blocks: hero first, then destination rows */
 .hero{margin:0 0 12px;padding:28px 32px;background:var(--tint-2)}
-.hero h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800}
+.hero h1{font-size:clamp(1.75rem,3.5vw,2.66rem)}
 .hero p{max-width:70ch;color:var(--muted);margin:12px 0 0}
 .hero.compact{padding:22px 32px}
 
@@ -137,7 +137,7 @@ main{padding:24px 0 0}
 
 /* guide page */
 .page{padding:0 0 24px}
-.page h1{font-size:clamp(2rem,5vw,3rem)}
+.page h1{font-size:clamp(1.75rem,3.5vw,2.1rem)}
 .page h2{margin:28px 0 8px;font-size:1.5rem}
 .banner{position:relative;aspect-ratio:21/9;overflow:hidden;margin:0 0 20px;background:var(--tint-2)}
 .banner img{display:block;width:100%;height:100%;object-fit:cover}
@@ -162,7 +162,7 @@ th{background:var(--tint-2);font-weight:700}
 @media(max-width:900px){
   .home-shell{grid-template-columns:1fr}
   .home-shell .side{min-height:0;border-right:0;border-bottom:1px solid var(--line);padding:0 0 12px}
-  .home-shell .brand{font-size:clamp(1.5rem,8vw,2.1rem)}
+  .home-shell .brand{font-size:clamp(1.2rem,6.4vw,1.68rem)}
   .home-shell .side-months{grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:0}
   .home-shell .side-months a{font-size:.875rem}
   .home-shell .side-months a[aria-current]{grid-column:1/-1;font-size:1.3125rem}
