@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getDestinations } from '../lib/destinations';
+const count = (await getDestinations()).length;
+---
+<Layout title="About | goanywhere.today" description="What goanywhere.today is and how it helps you choose where to go each month on a budget.">
+  <div class="page text">
+    <h1>About</h1>
+    <p>GoAnywhere.Today is a budget travel calendar. Pick a month and it shows the places with good weather at that time, with rough daily costs.</p>
+    <p>There are {count} destinations so far. Each one has a guide with weather and prices by month, places to stay, food and transport costs, and entry rules for EU citizens.</p>
+    <h2>How it works</h2>
+    <p>Climate averages decide which months a place is recommended for. Prices come from public travel and cost-of-living sites, and every guide lists its sources. Flights are priced from Vienna.</p>
+    <p>The <a href="/qa/">Q&A</a> explains the numbers in more detail.</p>
+  </div>
+</Layout>
