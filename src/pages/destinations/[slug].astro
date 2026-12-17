@@ -20,7 +20,7 @@ const entry = d.hasGuide ? await getEntry('destinations', d.slug) : undefined;
 const Content = entry ? (await render(entry)).Content : null;
 const fmt = (date: Date) => date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
 ---
-<Layout title={`Best time to visit ${d.name}, ${d.country} | goanywhere.today`} description={`When to go to ${d.name} and what a backpacker budget looks like.`}>
+<Layout title={`Best time to visit ${d.name}, ${d.country} | goanywhere.today`} description={`When to go to ${d.name} and what a backpacker budget looks like.`} image={photo ?? undefined}>
   <div class="page">
     <div class="banner">
       {photo ? <img src={photo} alt={`${d.name}, ${d.country}`} width="1600" height="686" /> : <Illustration index={index} />}

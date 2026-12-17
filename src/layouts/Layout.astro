@@ -1,5 +1,8 @@
 ---
-const { title, description = "Find the best time to visit budget-friendly destinations, month by month.", initialMonth } = Astro.props;
+const { title, description = "Find the best time to visit budget-friendly destinations, month by month.", initialMonth, image = '/coastal-hero.jpg', noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const socialImage = new URL(image, Astro.site).href;
+const socialTitle = title.replace(' | goanywhere.today', '');
 const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const active = Astro.params.month;
 const home = typeof initialMonth === 'number';
@@ -13,6 +16,18 @@ const monthLinks = home ? [...calendar.slice(initialMonth - 1), ...calendar.slic
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
+  {noindex ? <meta name="robots" content="noindex" /> : (
+    <>
+      <link rel="canonical" href={canonical} />
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="GoAnywhere.Today" />
+      <meta property="og:title" content={socialTitle} />
+      <meta property="og:description" content={description} />
+      <meta property="og:url" content={canonical} />
+      <meta property="og:image" content={socialImage} />
+      <meta name="twitter:card" content="summary_large_image" />
+    </>
+  )}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
