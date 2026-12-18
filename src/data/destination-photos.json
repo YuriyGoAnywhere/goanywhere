@@ -77,10 +77,10 @@
     "position": "center"
   },
   "fethiye": {
-    "place": "Butterfly Valley, near Fethiye",
-    "alt": "White beach and deep blue water at Butterfly Valley, Turkey, from the air",
-    "credit": "William Neuheisel, CC BY 2.0, cropped",
-    "source": "https://commons.wikimedia.org/wiki/File:Butterfly_Valley_(7023394379).jpg",
+    "place": "Ölüdeniz, near Fethiye",
+    "alt": "Long curved beach around turquoise sea with pine-covered hills and a paraglider at Ölüdeniz, Turkey",
+    "credit": "rheins, CC BY 3.0, cropped",
+    "source": "https://commons.wikimedia.org/wiki/File:Paragliding_over_%C3%96l%C3%BCdeniz_Beach_-_2014.10_-_panoramio.jpg",
     "position": "center"
   },
   "oman": {
@@ -105,10 +105,10 @@
     "position": "top"
   },
   "cabo-verde": {
-    "place": "Mindelo, São Vicente",
-    "alt": "White sand and turquoise water with mountains behind in Mindelo, Cabo Verde",
-    "credit": "Caroline Granycome, CC BY-SA 2.0, cropped",
-    "source": "https://commons.wikimedia.org/wiki/File:Mindelo,_S%C3%A3o_Vicente,_Cape_Verde_(16696353652).jpg",
-    "position": "center"
+    "place": "Tarrafal, Santiago",
+    "alt": "Colourful fishing boats on the sandy beach of Tarrafal, Cabo Verde, with the sea and a mountain behind",
+    "credit": "Ji-Elle, CC BY-SA 3.0, cropped",
+    "source": "https://commons.wikimedia.org/wiki/File:Tarrafal-Bateaux_de_p%C3%AAche_(2).jpg",
+    "position": "center 20%"
   }
 }
