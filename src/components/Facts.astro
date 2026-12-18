@@ -44,7 +44,7 @@ const hasGaps = [...f.hotel.eur, ...(monthlyApartments ? f.apartmentEur : [])].i
 </div>
 <p>
   Best months are in yellow: daytime highs of 21 to 34°C and under 120 mm of rain in the month.
-  Hotels are {f.hotel.basis === '3-star' ? 'typical 3-star prices' : 'the usual range across all hotel classes'} per night in {f.hotel.area}.{hasGaps && ' A dash means no price was found.'}
+  Hotel prices are {f.hotel.basis === '3-star' ? 'typical for 3-star hotels' : 'the usual range across all hotel classes'}, per night {f.hotel.area.startsWith('the Costa') ? 'on' : 'in'} {f.hotel.area}.{hasGaps && ' A dash means no price was found.'}
 </p>
 
 <h2>Daily costs</h2>
