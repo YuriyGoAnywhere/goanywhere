@@ -30,7 +30,7 @@ const initialCount = destinations.filter((d) => d.months.includes(initialMonth))
   <ul class="postcards" id="results">
     {destinations.map((d, index) => {
       const photo = cardPhotoFor(d.slug);
-      const budget = (month: number) => budgetFor(d, month).replace(/^./, (c) => c.toUpperCase());
+      const budget = (month: number) => `Expenses ${budgetFor(d, month)}`;
       return (
         <li class="postcard" hidden={!d.months.includes(initialMonth)} data-months={d.months.join(',')} data-rates={JSON.stringify(names.map((_, i) => budget(i + 1)))}>
           <div class="postcard-art">
@@ -115,6 +115,6 @@ const initialCount = destinations.filter((d) => d.months.includes(initialMonth))
   .postcard h3{font-size:1.55rem;margin:4px 0 0}
   .postcard p{margin:9px 0 10px;color:var(--muted)}
   .postcard a{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:auto;font-weight:700;text-underline-offset:4px}
-  @media(max-width:1000px){.postcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:1120px){.postcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:640px){.cover{grid-template-columns:1fr}.cover-image{min-height:0;aspect-ratio:2.15}.postcards{grid-template-columns:1fr}}
 </style>

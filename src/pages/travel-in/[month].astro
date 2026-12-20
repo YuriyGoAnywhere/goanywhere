@@ -25,7 +25,7 @@ const list = destinations.filter((d) => d.months.includes(num));
           <li class="card">
             <div class="photo">
               {photo ? <img src={photo} alt="" width="800" height="500" loading="lazy" /> : <Illustration index={destinations.indexOf(d)} />}
-              <span class="price">{budgetFor(d, num)}</span>
+              <span class="price">Expenses {budgetFor(d, num)}</span>
             </div>
             <div class="body">
               <h3>{d.name}</h3>
