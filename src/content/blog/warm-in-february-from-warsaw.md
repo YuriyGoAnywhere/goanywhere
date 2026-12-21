@@ -1,6 +1,6 @@
 ---
 title: "Where is it warm in February? Direct flights from Warsaw"
-description: "Seven warm places you can fly to from Warsaw in February without changing planes, with typical weather and what a day costs."
+description: "Seven warm places with direct flights from Warsaw in February, with typical weather and what a day costs."
 published: 2026-12-17
 city: Warsaw
 month: 2
