@@ -1,5 +1,5 @@
 ---
-title: "Gdzie jest ciepło w miesiącu lutym? Loty bezpośrednie bez przesiadki z Warszawy"
+title: "Gdzie jest ciepło w lutym? Loty bezpośrednie z Warszawy"
 description: "Proponujemy siedem ciepłych miejsc, do których w lutym polecisz bezpośrednio z Warszawy bez przesiadki."
 intro: "Proponujemy siedem ciepłych miejsc, do których w lutym polecisz bezpośrednio z Warszawy bez przesiadki. Poniżej informacja o temperaturze i opadach w danym miejscu i przybliżony koszt jednego dnia pobytu na miejscu oraz skąd i z jakim przewoźnikiem lotniczym możemy się dostać w dane miejsce."
 published: 2026-12-21
