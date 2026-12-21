@@ -48,6 +48,7 @@ const blog = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string().max(170),               // shown in search results and on the blog page
+    intro: z.string().optional(),                   // longer opening text for the page; the description is used without it
     published: z.coerce.date(),
     lang: z.enum(['en', 'pl']).default('en'),
     translationOf: z.string().optional(),           // file name of the English post this one translates

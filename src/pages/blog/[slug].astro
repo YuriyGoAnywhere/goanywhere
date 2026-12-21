@@ -35,7 +35,7 @@ const text = {
     table: (month: string) => `Ciepłe miejsca na ${month}`,
     rainWords: { 'very low': 'bardzo małe', low: 'małe', medium: 'średnie', high: 'duże', 'very high': 'bardzo duże' } as Record<string, string>,
     price: (label: string) => label.replace(/from €(\d+)/, 'od $1 €').replace(/about €(\d+)/, 'ok. $1 €'),
-    costNote: 'Koszt dnia liczymy dla jednej osoby: łóżko w hostelu, jedzenie i transport na miejscu. Jeśli nie znaleźliśmy cen hosteli, przyjmujemy połowę ceny taniego pokoju w hotelu. Lot jest płatny osobno.',
+    costNote: 'Koszt dnia liczony jest dla jednej osoby: łóżko w hostelu, jedzenie i transport na miejscu. Jeśli nie znaleźliśmy cen hosteli, przyjmujemy połowę ceny taniego pokoju w hotelu. Lot jest płatny osobno.',
     sources: 'Źródła',
     guides: 'Dane o pogodzie i kosztach oraz ich źródła znajdziesz w przewodnikach po poszczególnych miejscach (po angielsku).',
     all: (month: string) => `Wszystkie nasze propozycje na ${month} (po angielsku)`,
@@ -44,7 +44,7 @@ const text = {
 };
 
 const { post, versions } = Astro.props;
-const { title, description, published, lang, city, month, photo, photoPlace, photoAlt, picks, sources } = post.data;
+const { title, description, intro, published, lang, city, month, photo, photoPlace, photoAlt, picks, sources } = post.data;
 const t = text[lang];
 const others = versions.filter((p) => p.id !== post.id);
 const alternates = others.length ? versions.map((p) => ({ lang: p.data.lang, path: `/blog/${p.id}/` })) : [];
@@ -66,7 +66,7 @@ const rows = picks.map(({ slug, name, flight }) => {
     {image && <p class="photo-credit">{photoPlace ?? credit.place}. <a href={credit.source} rel="noopener">{t.photo}{lang === 'en' && ':'} {credit.credit}</a></p>}
     <h1>{title}</h1>
     <p class="date"><time datetime={published.toISOString().slice(0, 10)}>{published.toLocaleDateString(t.locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time>{others.map((p) => <> · <a href={`/blog/${p.id}/`} lang={p.data.lang} hreflang={p.data.lang}>{text[p.data.lang].switchTo}</a></>)}</p>
-    <p>{description}</p>
+    <p>{intro ?? description}</p>
     <div class="scroll" tabindex="0" role="region" aria-label={t.table(monthName, city)}>
       <table>
         <thead>
