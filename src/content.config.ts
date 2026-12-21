@@ -49,15 +49,20 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string().max(170),               // shown in search results and on the blog page
     published: z.coerce.date(),
+    lang: z.enum(['en', 'pl']).default('en'),
+    translationOf: z.string().optional(),           // file name of the English post this one translates
     city: z.string(),                               // departure city, e.g. "Warsaw"
     month: z.number().int().min(1).max(12),
     photo: z.string(),                              // slug of the destination whose photo is used
+    photoPlace: z.string().optional(),              // caption and alt text for posts not in English
+    photoAlt: z.string().optional(),
     picks: z.array(z.object({
       slug: z.string(),                             // must exist in destinations.json
+      name: z.string().optional(),                  // place name for posts not in English
       flight: z.string(),                           // how to get there from the city
     })).min(1),
     sources: z.array(source).min(1),
-    draft: z.boolean().default(true),               // draft posts never appear on the site
+    draft: z.boolean().default(true),               // draft posts only show in the local preview
   }),
 });
 

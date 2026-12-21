@@ -7,55 +7,92 @@ import { photoFor } from '../../lib/photo';
 import credits from '../../data/destination-photos.json';
 
 export async function getStaticPaths() {
-  return (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+  const posts = await getPosts();
+  const original = (p: (typeof posts)[number]) => p.data.translationOf ?? p.id;
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post, versions: posts.filter((p) => original(p) === original(post)) },
+  }));
 }
 
-const { post } = Astro.props;
-const { title, description, published, city, month, photo, picks, sources } = post.data;
+// Fixed wording around the post. Rain words come from destinations.json.
+const text = {
+  en: {
+    locale: 'en-GB', photo: 'Photo', place: 'Place', temp: 'Max temp', rain: 'Rain', cost: 'Cost a day',
+    flight: (city: string) => `From ${city}`,
+    table: (month: string, city: string) => `Warm places in ${month} from ${city}`,
+    rainWords: {} as Record<string, string>,
+    price: (label: string) => label,
+    costNote: 'This is the minimum daily cost for one person: a hostel bed, food and local transport. Where we found no hostel prices, it counts half of a cheap hotel room. Flights are extra.',
+    sources: 'Sources',
+    guides: "Weather, daily costs and their sources are in each destination's guide.",
+    all: (month: string) => `All our picks for ${month}`,
+    switchTo: 'Read in English',
+  },
+  pl: {
+    locale: 'pl-PL', photo: 'Fot.', place: 'Miejsce', temp: 'Temp. maks.', rain: 'Opady', cost: 'Koszt dnia',
+    flight: () => 'Jak dolecieć',
+    table: (month: string) => `Ciepłe miejsca na ${month}`,
+    rainWords: { 'very low': 'bardzo małe', low: 'małe', medium: 'średnie', high: 'duże', 'very high': 'bardzo duże' } as Record<string, string>,
+    price: (label: string) => label.replace(/from €(\d+)/, 'od $1 €').replace(/about €(\d+)/, 'ok. $1 €'),
+    costNote: 'Koszt dnia liczymy dla jednej osoby: łóżko w hostelu, jedzenie i transport na miejscu. Jeśli nie znaleźliśmy cen hosteli, przyjmujemy połowę ceny taniego pokoju w hotelu. Lot jest płatny osobno.',
+    sources: 'Źródła',
+    guides: 'Dane o pogodzie i kosztach oraz ich źródła znajdziesz w przewodnikach po poszczególnych miejscach (po angielsku).',
+    all: (month: string) => `Wszystkie nasze propozycje na ${month} (po angielsku)`,
+    switchTo: 'Przeczytaj po polsku',
+  },
+};
+
+const { post, versions } = Astro.props;
+const { title, description, published, lang, city, month, photo, photoPlace, photoAlt, picks, sources } = post.data;
+const t = text[lang];
+const others = versions.filter((p) => p.id !== post.id);
+const alternates = others.length ? versions.map((p) => ({ lang: p.data.lang, path: `/blog/${p.id}/` })) : [];
 const { Content } = await render(post);
-const monthName = new Date(2000, month - 1, 1).toLocaleDateString('en-GB', { month: 'long' });
+const monthIn = (locale: string) => new Date(2000, month - 1, 1).toLocaleDateString(locale, { month: 'long' });
+const monthName = monthIn(t.locale);
 const image = photoFor(photo);
 const credit = (credits as Record<string, { place: string; alt: string; credit: string; source: string; position: string }>)[photo];
 const destinations = await getDestinations();
-const rows = picks.map(({ slug, flight }) => {
+const rows = picks.map(({ slug, name, flight }) => {
   const d = destinations.find((x) => x.slug === slug);
   if (!d?.facts) throw new Error(`${post.id}: no data for destination "${slug}"`);
-  return { d, f: d.facts, flight };
+  return { d, f: d.facts, name: name ?? d.name, flight };
 });
 ---
-<Layout title={`${title} | goanywhere.today`} description={description} image={image ?? undefined}>
+<Layout title={`${title} | goanywhere.today`} description={description} image={image ?? undefined} lang={lang} alternates={alternates}>
   <article class="page text">
-    {image && <div class="banner"><img src={image} alt={credit.alt} width="1600" height="1067" style={`object-position:${credit.position}`} /></div>}
-    {image && <p class="photo-credit">{credit.place}. <a href={credit.source} rel="noopener">Photo: {credit.credit}</a></p>}
+    {image && <div class="banner"><img src={image} alt={photoAlt ?? credit.alt} width="1600" height="1067" style={`object-position:${credit.position}`} /></div>}
+    {image && <p class="photo-credit">{photoPlace ?? credit.place}. <a href={credit.source} rel="noopener">{t.photo}{lang === 'en' && ':'} {credit.credit}</a></p>}
     <h1>{title}</h1>
-    <p class="date"><time datetime={published.toISOString().slice(0, 10)}>{published.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></p>
+    <p class="date"><time datetime={published.toISOString().slice(0, 10)}>{published.toLocaleDateString(t.locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time>{others.map((p) => <> · <a href={`/blog/${p.id}/`} lang={p.data.lang} hreflang={p.data.lang}>{text[p.data.lang].switchTo}</a></>)}</p>
     <p>{description}</p>
-    <div class="scroll" tabindex="0" role="region" aria-label={`Warm places in ${monthName} from ${city}`}>
+    <div class="scroll" tabindex="0" role="region" aria-label={t.table(monthName, city)}>
       <table>
         <thead>
-          <tr><th scope="col">Place</th><th scope="col">Max temp</th><th scope="col">Rain</th><th scope="col">Cost a day</th><th scope="col">From {city}</th></tr>
+          <tr><th scope="col">{t.place}</th><th scope="col">{t.temp}</th><th scope="col">{t.rain}</th><th scope="col">{t.cost}</th><th scope="col">{t.flight(city)}</th></tr>
         </thead>
         <tbody>
-          {rows.map(({ d, f, flight }) => (
+          {rows.map(({ d, f, name, flight }) => (
             <tr>
-              <th scope="row"><a href={`/destinations/${d.slug}/`}>{d.name}</a><span class="how">{flight}</span></th>
+              <th scope="row"><a href={`/destinations/${d.slug}/`}>{name}</a><span class="how">{flight}</span></th>
               <td>{Math.round(f.tempMaxC[month - 1])}°C</td>
-              <td>{f.rain[month - 1]}</td>
-              <td>{budgetFor(d, month).replace(' a day', '')}</td>
+              <td>{t.rainWords[f.rain[month - 1]] ?? f.rain[month - 1]}</td>
+              <td>{t.price(budgetFor(d, month).replace(' a day', ''))}</td>
               <td>{flight}</td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
-    <p>The daily cost is for one person: a hostel bed, food and local transport. Where we found no hostel prices, it counts half of a cheap hotel room. Flights are extra.</p>
+    <p>{t.costNote}</p>
     <Content />
-    <h2>Sources</h2>
+    <h2>{t.sources}</h2>
     <ul>
       {sources.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}
     </ul>
-    <p>Weather, daily costs and their sources are in each destination's guide.</p>
-    <p><a href={`/travel-in/${monthName.toLowerCase()}/`}>All our picks for {monthName}</a></p>
+    <p>{t.guides}</p>
+    <p><a href={`/travel-in/${monthIn('en-GB').toLowerCase()}/`}>{t.all(monthName)}</a></p>
   </article>
 </Layout>
 <style>

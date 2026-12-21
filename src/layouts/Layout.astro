@@ -1,5 +1,5 @@
 ---
-const { title, description = "Find the best time to visit budget-friendly destinations, month by month.", initialMonth, image = '/images/months/july.jpg', noindex = false } = Astro.props;
+const { title, description = "Find the best time to visit budget-friendly destinations, month by month.", initialMonth, image = '/images/months/july.jpg', noindex = false, lang = 'en', alternates = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const socialImage = new URL(image, Astro.site).href;
 const socialTitle = title.replace(' | goanywhere.today', '');
@@ -16,7 +16,7 @@ const pages = [
 ];
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,6 +25,7 @@ const pages = [
   {noindex ? <meta name="robots" content="noindex" /> : (
     <>
       <link rel="canonical" href={canonical} />
+      {alternates.map((a: { lang: string; path: string }) => <link rel="alternate" hreflang={a.lang} href={new URL(a.path, Astro.site).href} />)}
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content="GoAnywhere.Today" />
       <meta property="og:title" content={socialTitle} />
@@ -40,7 +41,7 @@ const pages = [
 </head>
 <body>
   <div class:list={['shell', { 'home-shell': home }]}>
-    <header class="side">
+    <header class="side" lang="en">
       <div class="masthead">
         <a class="brand" href="/">
           <svg aria-hidden="true" width="48" height="48" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14.9" fill="#fff" stroke="#2a7470" stroke-width="2.2"/><g stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(16 5.8)" d="M-1.5 2.1v-4.2l3 4.2v-4.2" stroke="#b3472a"/><path d="M4.8 16h1.4M25.8 16h1.4" stroke="#2a7470"/><path transform="translate(16 26.2)" d="M1.4-1.5C.8-2.4-1.4-2.4-1.4-1.1-1.4.2 1.5-.2 1.5 1.1 1.5 2.4-.9 2.4-1.5 1.4" stroke="#111"/></g><g transform="rotate(45 16 16)"><path d="M16 7.6V16h-2.8Z" fill="#e0603f"/><path d="M16 7.6V16h2.8Z" fill="#b3472a"/><path d="M16 24.4V16h-2.8Z" fill="#3d9a94"/><path d="M16 24.4V16h2.8Z" fill="#2a7470"/></g><circle cx="16" cy="16" r="1.3" fill="#fff"/></svg>
@@ -64,7 +65,10 @@ const pages = [
     </header>
     <div class="content">
       <main class:list={{ 'home-main': home }}><slot /></main>
-      <footer class="foot">Prices are rough guides for a backpacker. Check current prices before you book. <a href="/privacy/">Privacy</a></footer>
+      <footer class="foot">
+        {lang === 'pl' ? 'Ceny są orientacyjne i dotyczą podróży z plecakiem. Przed rezerwacją sprawdź aktualne ceny.' : 'Prices are rough guides for a backpacker. Check current prices before you book.'}{' '}
+        <a href="/privacy/" lang="en">Privacy</a>
+      </footer>
     </div>
   </div>
 </body>

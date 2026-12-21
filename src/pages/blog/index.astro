@@ -10,12 +10,12 @@ const posts = await getPosts();
     {posts.length === 0 && <p>There are no posts yet. Until then, <a href="/">see where to go this month</a>.</p>}
     <ul class="grid posts">
       {posts.map((p) => (
-        <li class="card">
+        <li class="card" lang={p.data.lang}>
           <div class="photo"><img src={cardPhotoFor(p.data.photo) ?? undefined} alt="" width="800" height="533" /></div>
           <div class="body">
             <h3>{p.data.title}</h3>
             <p>{p.data.description}</p>
-            <a class="more" href={`/blog/${p.id}/`}>Read the post</a>
+            <a class="more" href={`/blog/${p.id}/`}>{p.data.lang === 'pl' ? 'Czytaj po polsku' : 'Read the post'}</a>
           </div>
         </li>
       ))}
