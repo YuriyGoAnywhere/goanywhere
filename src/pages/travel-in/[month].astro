@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Illustration from '../../components/Illustration.astro';
 import { getDestinations, budgetFor } from '../../lib/destinations';
 import { cardPhotoFor } from '../../lib/photo';
+import { getPosts } from '../../lib/blog';
 import monthPhotos from '../../data/month-photos.json'; // January first
 export function getStaticPaths() {
   const names = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -11,12 +12,42 @@ export function getStaticPaths() {
 const { num, name, all } = Astro.props;
 const destinations = await getDestinations();
 const list = destinations.filter((d) => d.months.includes(num));
+// Comparison table, lowest daily cost first
+const rows = list
+  .flatMap((d) => (d.facts && d.dayCosts ? [{ d, cost: d.dayCosts[num - 1], temp: Math.round(d.facts.tempMaxC[num - 1]), rain: d.facts.rain[num - 1] }] : []))
+  .sort((a, b) => a.cost - b.cost);
+const temps = rows.map((r) => r.temp);
+// Optional advice for the month: src/data/month-text/<month>.md
+const texts = import.meta.glob<{ Content: any }>('../../data/month-text/*.md', { eager: true });
+const Advice = texts[`../../data/month-text/${name.toLowerCase()}.md`]?.Content;
+const posts = (await getPosts()).filter((p) => p.data.month === num);
+const description = `${list.length} warm places to visit in ${name}, from €${rows[0].cost} a day. Compare the typical weather, rain and daily costs, and pick one for your budget.`;
 ---
-<Layout title={`Best places to travel in ${name} on a budget | goanywhere.today`} description={`Budget-friendly destinations that are at their best in ${name}, with rough daily costs.`} image={monthPhotos[num - 1].src}>
+<Layout title={`Best places to travel in ${name} on a budget | goanywhere.today`} description={description} image={monthPhotos[num - 1].src}>
   <section class="hero compact">
     <h1>Best places to travel in {name} on a budget</h1>
   </section>
   <div class="page">
+    <div class="text">
+      <p>We picked {list.length} places for {name}. Typical daytime highs run from {Math.min(...temps)} to {Math.max(...temps)}°C, and daily costs start at €{rows[0].cost} for one person, before flights. The table starts with the lowest cost.</p>
+      <table>
+        <thead><tr><th scope="col">Place</th><th scope="col">Max temp</th><th scope="col">Rain</th><th scope="col">Cost a day</th></tr></thead>
+        <tbody>
+          {rows.map(({ d, cost, temp, rain }) => (
+            <tr><th scope="row"><a href={`/destinations/${d.slug}/`}>{d.name}</a></th><td>{temp}°C</td><td>{rain}</td><td>from €{cost}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <p>The cost covers a hostel bed, food and local transport. Where we found no hostel prices, it counts half of a cheap hotel room. Temperatures and rain are long-term averages. <a href="/qa/">How we choose the months</a></p>
+      {Advice && <Advice />}
+      {posts.length > 0 && (
+        <>
+          <h2>Flights in {name} from your city</h2>
+          <ul>{posts.map((p) => <li><a href={`/blog/${p.id}/`} lang={p.data.lang} hreflang={p.data.lang}>{p.data.title}</a></li>)}</ul>
+        </>
+      )}
+    </div>
+    <h2>Our picks for {name}</h2>
     <ul class="grid">
       {list.map((d) => {
         const info = d.monthInfo?.[num];
@@ -45,3 +76,7 @@ const list = destinations.filter((d) => d.months.includes(num));
     </ul>
   </div>
 </Layout>
+<style>
+  tbody th{background:none;font-weight:600}
+  td{overflow-wrap:normal}
+</style>
