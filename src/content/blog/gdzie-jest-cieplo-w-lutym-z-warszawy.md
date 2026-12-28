@@ -13,7 +13,7 @@ photoAlt: Złota plaża Las Teresitas na Teneryfie, z palmami, suchymi górami i
 picks:
   - slug: tenerife
     name: Teneryfa
-    flight: Wizz Air i LOT, z Lotniska Chopina
+    flight: Wizz Air i LOT z Lotniska Chopina, Ryanair z Modlina
   - slug: sharm-el-sheikh
     name: Szarm el-Szejk
     flight: Wizz Air, z Modlina
@@ -35,10 +35,14 @@ picks:
 sources:
   - label: "Wizz Air: loty z Warszawy na Teneryfę"
     url: https://www.wizzair.com/pl-pl/tanie-loty-z-warszawa-do-teneryfa
+  - label: "Skyscanner: lutowe loty z Warszawy na Teneryfę, sprawdzone 28 grudnia"
+    url: https://www.skyscanner.net/
   - label: "GoEgipt: trasy Wizz Air z Polski do Egiptu"
     url: https://www.goegipt.pl/poradnik-wizz-air-do-egiptu-z-polski-od-pazdziernika-trasy-terminy-bagaz-i-zasady
   - label: "Deep Arrival: rozkład lotów LOT z Warszawy do Bangkoku (po angielsku)"
     url: https://deeparrival.com/news/lot-warsaw-bangkok-nonstop-october-2026/
+  - label: "Pasazer.com: zimowe loty LOT do Bangkoku"
+    url: https://www.pasazer.com/news/470135/lot,poleci,czesciej,do,bangkoku,w,zimie.html
   - label: "Tanie-Loty: czartery z Warszawy do Kolombo"
     url: https://www.tanie-loty.com.pl/czytelnia/aktualnosci/warszawa-kolombo-sri-lanka-itaka-rainbow-zima-2026-2027/
   - label: "Read&Fly: oferta Itaki na zimę 2026/27"
@@ -52,11 +56,11 @@ Linki przy nazwach miejsc prowadzą do naszych przewodników po angielsku.
 
 ## Najłatwiej zarezerwować: loty rejsowe
 
-**[Teneryfa](/destinations/tenerife/)** to najprostszy wybór. Leży w Unii Europejskiej, więc polskim obywatelom wystarczy dowód osobisty. W lutym nie ma tam upałów, ale jest dość ciepło na spacery i siedzenie w słońcu. 17 grudnia na stronie Wizz Air ceny lotów w jedną stronę w lutym zaczynały się od 349 zł. W niektóre dni bilety były kilka razy droższe, więc przed zakupem porównaj kilka terminów.
+**[Teneryfa](/destinations/tenerife/)** to najprostszy wybór. Leży w Unii Europejskiej, więc polskim obywatelom wystarczy dowód osobisty. W lutym nie ma tam upałów, ale jest dość ciepło na spacery i siedzenie w słońcu. Wizz Air i LOT latają z Lotniska Chopina, a Ryanair z Modlina. W tygodniu od 8 do 14 lutego Ryanair miał loty codziennie. 17 grudnia na stronie Wizz Air ceny lotów w jedną stronę w lutym zaczynały się od 349 zł. W niektóre dni bilety były kilka razy droższe, więc przed zakupem porównaj kilka terminów i oba lotniska.
 
 **[Szarm el-Szejk (Sharm el-Sheikh)](/destinations/sharm-el-sheikh/)** ma najniższe koszty pobytu na miejscu z tych trzech proponowanych destynacji. Wizz Air uruchomił tę trasę w październiku 2026 roku. Samoloty startują z Modlina, a nie z Lotniska Chopina, więc należy doliczyć dodatkowy koszt dojazdu na lotnisko i z lotniska. W dzień w Szarm el-Szejk (Sharm el-Sheikh) w lutym jest ciepło, ale na wieczór weź kurtkę.
 
-**[Bangkok](/destinations/bangkok-thailand/)** jest w lutym naprawdę gorący i suchy. LOT lata tam bez przesiadki od października 2026 roku, a tej zimy planuje pięć lotów w tygodniu. Lot z Warszawy trwa nieco ponad 10 godzin. Jeśli chcesz na plażę, możesz polecieć dalej w stronę wysp [Samui, Phangan i Tao](/destinations/thai-gulf-islands/), gdzie w lutym też opadów jest niewiele.
+**[Bangkok](/destinations/bangkok-thailand/)** jest w lutym naprawdę gorący i suchy. LOT lata tam bez przesiadki od października 2026 roku, a tej zimy planuje sześć lotów w tygodniu. Lot z Warszawy trwa nieco ponad 10 godzin. Jeśli chcesz na plażę, możesz polecieć dalej w stronę wysp [Samui, Phangan i Tao](/destinations/thai-gulf-islands/), gdzie w lutym też opadów jest niewiele.
 
 ## Dalej od Polski: czartery
 
