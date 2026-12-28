@@ -7,7 +7,7 @@ month: 3
 photo: sri-lanka
 picks:
   - slug: tenerife
-    flight: Wizz Air and LOT, from Chopin
+    flight: Wizz Air and LOT from Chopin, Ryanair from Modlin
   - slug: sharm-el-sheikh
     flight: Wizz Air, from Modlin
   - slug: sri-lanka
@@ -21,6 +21,8 @@ picks:
 sources:
   - label: "Pasazer.com: LOT and Wizz Air flights from Warsaw to Tenerife (in Polish)"
     url: https://www.pasazer.com/news/470913/lot,mniej,lotow,na,teneryfe,polaczenie,wystartuje,dopiero,na,swieta.html
+  - label: "Skyscanner: March flights from Warsaw to Tenerife and Sharm El Sheikh, checked on 28 December"
+    url: https://www.skyscanner.net/
   - label: "GoEgipt: Wizz Air routes from Poland to Egypt (in Polish)"
     url: https://www.goegipt.pl/poradnik-wizz-air-do-egiptu-z-polski-od-pazdziernika-trasy-terminy-bagaz-i-zasady
   - label: "Itaka: Sri Lanka in March (in Polish)"
@@ -46,9 +48,9 @@ draft: false
 
 ## Easiest to book: regular flights
 
-**[Tenerife](/destinations/tenerife/)** is the simplest choice. It is in the EU, so Polish citizens need only an ID card. Wizz Air flies there four to six times a week all year. LOT adds three or four flights a week, but only until 4 April. March days are pleasant for walking and sitting in the sun, but not really hot.
+**[Tenerife](/destinations/tenerife/)** is the simplest choice. It is in the EU, so Polish citizens need only an ID card. Wizz Air flies there from Chopin four to six times a week, and Ryanair flies from Modlin, so compare both. In the week of 8 to 14 March, Ryanair had a flight every day. LOT adds three or four flights a week from Chopin, but only until 4 April. March days are pleasant for walking and sitting in the sun, but not really hot.
 
-**[Sharm El Sheikh](/destinations/sharm-el-sheikh/)** is a little warmer than Tenerife, almost always dry, and costs much less per day. Wizz Air's winter flights leave on Tuesdays, Thursdays and Saturdays from Modlin, not Chopin, so add the trip to the airport to your budget. Summer timetables start on 28 March, so check the return flight before you book a trip at the end of the month.
+**[Sharm El Sheikh](/destinations/sharm-el-sheikh/)** is a little warmer than Tenerife, almost always dry, and costs much less per day. Wizz Air's winter flights leave on Tuesdays, Thursdays and Saturdays from Modlin, not Chopin, so add the trip to the airport to your budget. We found flights out on 25 March and back on 1 April, so a trip at the end of the month is possible too.
 
 ## Further away: charter flights
 
