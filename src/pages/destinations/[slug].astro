@@ -5,6 +5,7 @@ import Illustration from '../../components/Illustration.astro';
 import Facts from '../../components/Facts.astro';
 import { getDestinations } from '../../lib/destinations';
 import { photoFor } from '../../lib/photo';
+import { getPosts } from '../../lib/blog';
 import credits from '../../data/destination-photos.json';
 
 export async function getStaticPaths() {
@@ -21,6 +22,8 @@ const longNames = ['January','February','March','April','May','June','July','Aug
 // Verified record (only when draft: false)
 const entry = d.hasGuide ? await getEntry('destinations', d.slug) : undefined;
 const Content = entry ? (await render(entry)).Content : null;
+// Blog posts about the owner's own trips to this place
+const trips = (await getPosts()).filter((p) => p.data.trip === d.slug);
 const place = d.name.includes(d.country) ? d.name : `${d.name}, ${d.country}`;
 const fmt = (date: Date) => date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
 ---
@@ -37,6 +40,13 @@ const fmt = (date: Date) => date.toLocaleDateString('en-GB', { month: 'long', ye
     <div class="chips">
       {names.map((n, i) => <span class={d.months.includes(i + 1) ? 'on' : ''}>{n}</span>)}
     </div>
+
+    {trips.length > 0 && (
+      <>
+        <h2>From my own trip</h2>
+        {trips.map((p) => <p>{p.data.description} <a href={`/blog/${p.id}/`} lang={p.data.lang} hreflang={p.data.lang}>{p.data.title}</a></p>)}
+      </>
+    )}
 
     {entry ? (
       <>

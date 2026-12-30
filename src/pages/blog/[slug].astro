@@ -67,10 +67,10 @@ const rows = picks.map(({ slug, name, flight }) => {
     <h1>{title}</h1>
     <p class="date"><time datetime={published.toISOString().slice(0, 10)}>{published.toLocaleDateString(t.locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time>{others.map((p) => <> · <a href={`/blog/${p.id}/`} lang={p.data.lang} hreflang={p.data.lang}>{text[p.data.lang].switchTo}</a></>)}</p>
     <p>{intro ?? description}</p>
-    <div class="scroll" tabindex="0" role="region" aria-label={t.table(monthName, city)}>
+    {rows.length > 0 && <><div class="scroll" tabindex="0" role="region" aria-label={t.table(monthName, city ?? '')}>
       <table>
         <thead>
-          <tr><th scope="col">{t.place}</th><th scope="col">{t.temp}</th><th scope="col">{t.rain}</th><th scope="col">{t.cost}</th><th scope="col">{t.flight(city)}</th></tr>
+          <tr><th scope="col">{t.place}</th><th scope="col">{t.temp}</th><th scope="col">{t.rain}</th><th scope="col">{t.cost}</th><th scope="col">{t.flight(city ?? '')}</th></tr>
         </thead>
         <tbody>
           {rows.map(({ d, f, name, flight }) => (
@@ -85,7 +85,7 @@ const rows = picks.map(({ slug, name, flight }) => {
         </tbody>
       </table>
     </div>
-    <p>{t.costNote}</p>
+    <p>{t.costNote}</p></>}
     <Content />
     <h2>{t.sources}</h2>
     <ul>

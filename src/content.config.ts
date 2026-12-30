@@ -52,7 +52,8 @@ const blog = defineCollection({
     published: z.coerce.date(),
     lang: z.enum(['en', 'pl']).default('en'),
     translationOf: z.string().optional(),           // file name of the English post this one translates
-    city: z.string(),                               // departure city, e.g. "Warsaw"
+    city: z.string().optional(),                    // departure city, e.g. "Warsaw"; left out of trip posts
+    trip: z.string().optional(),                    // trip posts: slug of the destination, whose guide then links here
     month: z.number().int().min(1).max(12),
     photo: z.string(),                              // slug of the destination whose photo is used
     photoPlace: z.string().optional(),              // caption and alt text for posts not in English
@@ -61,7 +62,7 @@ const blog = defineCollection({
       slug: z.string(),                             // must exist in destinations.json
       name: z.string().optional(),                  // place name for posts not in English
       flight: z.string(),                           // how to get there from the city
-    })).min(1),
+    })).default([]),                                // empty for trip posts, which have no comparison table
     sources: z.array(source).min(1),
     draft: z.boolean().default(true),               // draft posts only show in the local preview
   }),

@@ -20,7 +20,7 @@ const temps = rows.map((r) => r.temp);
 // Optional advice for the month: src/data/month-text/<month>.md
 const texts = import.meta.glob<{ Content: any }>('../../data/month-text/*.md', { eager: true });
 const Advice = texts[`../../data/month-text/${name.toLowerCase()}.md`]?.Content;
-const posts = (await getPosts()).filter((p) => p.data.month === num);
+const posts = (await getPosts()).filter((p) => p.data.city && p.data.month === num);
 const description = `${list.length} warm places to visit in ${name}, from €${rows[0].cost} a day. Compare the typical weather, rain and daily costs, and pick one for your budget.`;
 ---
 <Layout title={`Best places to travel in ${name} on a budget | goanywhere.today`} description={description} image={monthPhotos[num - 1].src}>
