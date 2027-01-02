@@ -3,7 +3,7 @@ title: "Fuerteventura or Gran Canaria in winter? Our two trips compared"
 description: "We went to Fuerteventura in January and Gran Canaria in December. Here is how the wind, beaches, food and transport compared, and which we'd choose with kids."
 published: 2027-01-02
 month: 1
-photo: gran-canaria
+photo: puerto-rico-gran-canaria
 sources:
   - label: "Wikipedia: climate of Gran Canaria (airport, 1981–2010)"
     url: https://en.wikipedia.org/wiki/Gran_Canaria#Climate

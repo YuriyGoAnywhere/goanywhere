@@ -63,7 +63,7 @@ const rows = picks.map(({ slug, name, flight }) => {
 <Layout title={`${title} | goanywhere.today`} description={description} image={image ?? undefined} lang={lang} alternates={alternates}>
   <article class="page text">
     {image && <div class="banner"><img src={image} alt={photoAlt ?? credit.alt} width="1600" height="1067" style={`object-position:${credit.position}`} /></div>}
-    {image && <p class="photo-credit">{photoPlace ?? credit.place}. <a href={credit.source} rel="noopener">{t.photo}{lang === 'en' && ':'} {credit.credit}</a></p>}
+    {image && <p class="photo-credit">{photoPlace ?? credit.place}. {credit.source ? <a href={credit.source} rel="noopener">{t.photo}{lang === 'en' && ':'} {credit.credit}</a> : <>{t.photo}{lang === 'en' && ':'} {credit.credit}</>}</p>}
     <h1>{title}</h1>
     <p class="date"><time datetime={published.toISOString().slice(0, 10)}>{published.toLocaleDateString(t.locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time>{others.map((p) => <> · <a href={`/blog/${p.id}/`} lang={p.data.lang} hreflang={p.data.lang}>{text[p.data.lang].switchTo}</a></>)}</p>
     <p>{intro ?? description}</p>
