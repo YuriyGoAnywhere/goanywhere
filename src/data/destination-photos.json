@@ -110,5 +110,12 @@
     "credit": "Ji-Elle, CC BY-SA 3.0, cropped",
     "source": "https://commons.wikimedia.org/wiki/File:Tarrafal-Bateaux_de_p%C3%AAche_(2).jpg",
     "position": "center 20%"
+  },
+  "gran-canaria": {
+    "place": "Puerto Rico beach, Gran Canaria",
+    "alt": "Sunbeds and palm trees on the beach at Puerto Rico, Gran Canaria, with a sea wall closing in the bay",
+    "credit": "Dan Kamminga, CC BY 2.0, cropped",
+    "source": "https://commons.wikimedia.org/wiki/File:Puerto_rico_playa_gran_canaria.jpg",
+    "position": "center bottom"
   }
 }
